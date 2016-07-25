@@ -1,6 +1,7 @@
 # Near Future
 
-* Finish Dxf renderer.
+* Finish [Dxf](https://netdxf.codeplex.com/) renderer. 
+* Add Linux/OSX support for [Dxf](https://netdxf.codeplex.com/) renderer.
 * Add Microsoft [Visio VDX](https://github.com/saveenr/VisioAutomation.VDX) renderer.
 * Add [Serilog](https://github.com/serilog/serilog) logger support.
 
