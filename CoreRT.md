@@ -18,3 +18,85 @@ Unhandled Exception: System.PlatformNotSupportedException: Operation is not supp
    at Core2D.Avalonia.Program.Main(String[]) + 0x34
    at Core2D.Avalonia!<BaseAddress>+0x14ebc56
 ```
+
+when above issue is commented out by disabled STA the following errors is thrown:
+```
+Exception has been thrown by the target of an invocation.
+   at System.InvokeUtils.CallDynamicInvokeMethod(Object, IntPtr, Object, IntPtr, IntPtr, Object, Object[], BinderBundle, Boolean, Boolean, Boolean) + 0x3c0
+   at Internal.Reflection.Execution.MethodInvokers.VirtualMethodInvoker.Invoke(Object, Object[], BinderBundle, Boolean) + 0x8a
+   at Internal.Reflection.Core.Execution.MethodInvoker.Invoke(Object, Object[], Binder, BindingFlags, CultureInfo) + 0x45
+   at System.Reflection.Runtime.MethodInfos.RuntimeMethodInfo.Invoke(Object, BindingFlags, Binder, Object[], CultureInfo) + 0x5d
+   at Portable.Xaml.Schema.XamlTypeInvoker.<>c__DisplayClass18_0.<CreateAddDelegate>b__0(Object, Object) + 0x4c
+   at Portable.Xaml.Schema.XamlTypeInvoker.AddToCollection(Object, Object) + 0x141
+   at Portable.Xaml.XamlObjectWriterInternal.AddToCollectionIfAppropriate(XamlType, XamlMember, Object, Object, Object) + 0xf0
+   at Portable.Xaml.XamlObjectWriterInternal.StoreAppropriatelyTypedValue(XamlWriterInternalBase.ObjectState, XamlWriterInternalBase.MemberAndValue, Object, Object) + 0x1c5
+   at Portable.Xaml.XamlObjectWriterInternal.OnWriteEndObject() + 0x2be
+   at Portable.Xaml.XamlWriterInternalBase.WriteEndObject() + 0x39
+   at Portable.Xaml.XamlServices.Transform(XamlReader, XamlWriter, Boolean) + 0x4e
+   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.LoadFromReader(XamlReader, AvaloniaXamlContext, IAmbientProvider) + 0x3a
+   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Stream, Assembly, Object, Uri) + 0x97
+   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Type, Object) + 0x170
+   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Object) + 0x5d
+   at Avalonia.Controls.AppBuilderBase`1.Setup() + 0xe4
+   at Core2D.Avalonia.Program.Main(String[]) + 0x2d9
+
+Error loading xaml at resm:Avalonia.Themes.Default.DefaultTheme.xaml?assembly=Avalonia.Themes.Default: Error loading xaml at resm:Avalonia.Themes.Default.ToolTip.xaml?assembly=Avalonia.Themes.Default: Set value of
+member '{clr-namespace:Avalonia.Styling;assembly=Avalonia.Styling}Setter.Value' threw an exception
+   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Uri, Uri, Object) + 0x171
+   at Avalonia.Markup.Xaml.Styling.StyleInclude.get_Loaded() + 0x3b
+   at Avalonia.Markup.Xaml.Styling.StyleInclude.Avalonia.Styling.ISetStyleParent.NotifyResourcesChanged(ResourcesChangedEventArgs) + 0xc
+   at Avalonia.Styling.Styles.<.ctor>b__2_0(IStyle) + 0x62
+   at Avalonia.Collections.AvaloniaListExtensions.<>c__DisplayClass1_0`1.<ForEachItem>g__Add|0(Int32, IList) + 0x92
+   at Avalonia.Collections.AvaloniaList`1.NotifyAdd(IList, Int32) + 0x51
+   at Core2D.Avalonia!<BaseAddress>+0x164f4a0
+   at System.InvokeUtils.CallDynamicInvokeMethod(Object, IntPtr, Object, IntPtr, IntPtr, Object, Object[], BinderBundle, Boolean, Boolean, Boolean) + 0x1dc
+
+Error loading xaml at resm:Avalonia.Themes.Default.ToolTip.xaml?assembly=Avalonia.Themes.Default: Set value of member '{clr-namespace:Avalonia.Styling;assembly=Avalonia.Styling}Setter.Value' threw an exception
+   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Uri, Uri, Object) + 0x171
+   at Avalonia.Markup.Xaml.Styling.StyleInclude.get_Loaded() + 0x3b
+   at Avalonia.Markup.Xaml.Styling.StyleInclude.Avalonia.Styling.ISetStyleParent.NotifyResourcesChanged(ResourcesChangedEventArgs) + 0xc
+   at Avalonia.Styling.Styles.<.ctor>b__2_0(IStyle) + 0x62
+   at Avalonia.Collections.AvaloniaListExtensions.<>c__DisplayClass1_0`1.<ForEachItem>g__Add|0(Int32, IList) + 0x92
+   at Avalonia.Collections.AvaloniaList`1.NotifyAdd(IList, Int32) + 0x51
+   at Core2D.Avalonia!<BaseAddress>+0x164f4a0
+   at System.InvokeUtils.CallDynamicInvokeMethod(Object, IntPtr, Object, IntPtr, IntPtr, Object, Object[], BinderBundle, Boolean, Boolean, Boolean) + 0x1dc
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw() + 0x1f
+   at System.Linq.Expressions.Interpreter.MethodInfoCallInstruction.Run(InterpretedFrame) + 0x1d2
+   at System.Linq.Expressions.Interpreter.Interpreter.Run(InterpretedFrame) + 0x2d
+   at System.Linq.Expressions.Interpreter.LightLambda.RunVoid(Object[]) + 0x7a
+   at Core2D.Avalonia!<BaseAddress>+0x1114380
+   at Portable.Xaml.MemberExpressionExtensions.<>c__DisplayClass8_0.<BuildCallExpression>b__0(Object, Object) + 0xa3
+   at Portable.Xaml.Schema.XamlTypeInvoker.AddToCollection(Object, Object) + 0xd6
+   at Portable.Xaml.XamlObjectWriterInternal.AddToCollectionIfAppropriate(XamlType, XamlMember, Object, Object, Object) + 0xf0
+   at Portable.Xaml.XamlObjectWriterInternal.StoreAppropriatelyTypedValue(XamlWriterInternalBase.ObjectState, XamlWriterInternalBase.MemberAndValue, Object, Object) + 0x1c5
+   at Portable.Xaml.XamlObjectWriterInternal.OnWriteEndObject() + 0x2be
+   at Portable.Xaml.XamlWriterInternalBase.WriteEndObject() + 0x39
+   at Portable.Xaml.XamlServices.Transform(XamlReader, XamlWriter, Boolean) + 0x4e
+   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.LoadFromReader(XamlReader, AvaloniaXamlContext, IAmbientProvider) + 0x3a
+   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Stream, Assembly, Object, Uri) + 0x97
+   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Uri, Uri, Object) + 0x9f
+
+Set value of member '{clr-namespace:Avalonia.Styling;assembly=Avalonia.Styling}Setter.Value' threw an exception
+   at Portable.Xaml.XamlObjectWriterInternal.SetValue(XamlMember, Object, Object) + 0x8b
+   at Portable.Xaml.XamlObjectWriterInternal.SetValue(XamlMember, Object) + 0xc5
+   at Portable.Xaml.XamlObjectWriterInternal.OnWriteEndMember() + 0x307
+   at Portable.Xaml.XamlWriterInternalBase.WriteEndMember() + 0x2a
+   at Portable.Xaml.XamlServices.Transform(XamlReader, XamlWriter, Boolean) + 0x4e
+   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.LoadFromReader(XamlReader, AvaloniaXamlContext, IAmbientProvider) + 0x3a
+   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Stream, Assembly, Object, Uri) + 0x97
+   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Uri, Uri, Object) + 0x9f
+
+'Avalonia.Markup.Xaml.Converters.ParseTypeConverter<Avalonia.Thickness>' is missing metadata. For more information, please visit http://go.microsoft.com/fwlink/?LinkID=392859
+   at System.Reflection.Runtime.TypeInfos.RuntimeConstructedGenericTypeInfo.ConstructedGenericTypeTable.Factory(RuntimeConstructedGenericTypeInfo.UnificationKey) + 0x130
+   at System.Collections.Concurrent.ConcurrentUnifierWKeyed`2.GetOrAdd(K) + 0x8c
+   at System.Reflection.Runtime.TypeInfos.RuntimeConstructedGenericTypeInfo.GetRuntimeConstructedGenericTypeInfo(RuntimeTypeInfo, RuntimeTypeInfo[], RuntimeTypeHandle) + 0x48
+   at Avalonia.Markup.Xaml.AvaloniaTypeConverters.GetTypeConverter(Type) + 0x168
+   at Avalonia.Markup.Xaml.PortableXaml.AvaloniaTypeAttributeProvider.GetCustomAttributes(Type, Boolean) + 0x12b
+   at Portable.Xaml.TypeExtensionMethods.GetCustomAttribute[T](ICustomAttributeProvider, Boolean) + 0x47
+   at Portable.Xaml.XamlType.LookupTypeConverter() + 0x4a
+   at Portable.Xaml.XamlType.get_TypeConverter() + 0x20
+   at Avalonia.Markup.Xaml.Converters.SetterValueTypeConverter.ConvertSetterValue(ITypeDescriptorContext, XamlSchemaContext, CultureInfo, Setter, Object) + 0x6d
+   at Avalonia.Markup.Xaml.PortableXaml.PropertyXamlMember.PropertyInvoker.SetValue(Object, Object) + 0x77
+   at Portable.Xaml.XamlObjectWriterInternal.SetValue(XamlMember, Object, Object) + 0x4a
+```
