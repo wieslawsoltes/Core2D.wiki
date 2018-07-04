@@ -137,6 +137,28 @@ this also does not work:
 we need to include all cases for `Avalonia.Markup.Xaml.Converters.ParseTypeConverter`
 
 Workaroud - add this line here https://github.com/AvaloniaUI/Avalonia/blob/e4032eee580d77feb9a7617c58a0caba656512d4/src/Markup/Avalonia.Markup.Xaml/AvaloniaTypeConverters.cs#L68:
-```
+```C#
 Console.WriteLine($"<Type Name=\"Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[{type},{type.Assembly.GetName().Name}]]\" Dynamic=\"Required All\" />");
+```
+
+```XML
+        <Assembly Name="Avalonia.Markup.Xaml" Dynamic="Required All">
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Thickness,Avalonia.Visuals]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.CornerRadius,Avalonia.Visuals]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Controls.Classes,Avalonia.Styling]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.RelativePoint,Avalonia.Visuals]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Media.Geometry,Avalonia.Visuals]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Rect,Avalonia.Visuals]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Input.Cursor,Avalonia.Input]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Media.FontFamily,Avalonia.Visuals]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Controls.ColumnDefinitions,Avalonia.Controls]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Controls.RowDefinitions,Avalonia.Controls]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Input.KeyGesture,Avalonia.Input]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Size,Avalonia.Visuals]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Controls.GridLength,Avalonia.Controls]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Media.SolidColorBrush,Avalonia.Visuals]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Point,Avalonia.Visuals]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Media.Color,Avalonia.Visuals]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Media.PathGeometry,Avalonia.Visuals]]" Dynamic="Required All" />
+        </Assembly>
 ```
