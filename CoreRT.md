@@ -135,3 +135,8 @@ this also does not work:
         </Assembly>
 ```
 we need to include all cases for `Avalonia.Markup.Xaml.Converters.ParseTypeConverter`
+
+Workaroud - add this line here https://github.com/AvaloniaUI/Avalonia/blob/e4032eee580d77feb9a7617c58a0caba656512d4/src/Markup/Avalonia.Markup.Xaml/AvaloniaTypeConverters.cs#L68:
+```
+Console.WriteLine($"<Type Name=\"Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[{type},{type.Assembly.GetName().Name}]]\" Dynamic=\"Required All\" />");
+```
