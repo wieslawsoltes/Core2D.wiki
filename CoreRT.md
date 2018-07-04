@@ -128,3 +128,10 @@ does not fix all the generic cases:
 ```
 'Avalonia.Markup.Xaml.Converters.ParseTypeConverter<Avalonia.CornerRadius>' is missing metadata. For more information, please visit http://go.microsoft.com/fwlink/?LinkID=392859
 ```
+this also does not work:
+```XML
+        <Assembly Name="Avalonia.Markup.Xaml" Dynamic="Required All">
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[System.Object,System.Private.CoreLib]]" Dynamic="Required All" />
+        </Assembly>
+```
+we need to include all cases for `Avalonia.Markup.Xaml.Converters.ParseTypeConverter`
