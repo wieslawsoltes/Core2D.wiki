@@ -138,7 +138,7 @@ we need to include all cases for `Avalonia.Markup.Xaml.Converters.ParseTypeConve
 
 Workaroud - add this line here https://github.com/AvaloniaUI/Avalonia/blob/e4032eee580d77feb9a7617c58a0caba656512d4/src/Markup/Avalonia.Markup.Xaml/AvaloniaTypeConverters.cs#L68:
 ```C#
-Console.WriteLine($"<Type Name=\"Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[{type},{type.Assembly.GetName().Name}]]\" Dynamic=\"Required All\" />");
+Console.WriteLine($"<Type Name=\"Avalonia.Collections.AvaloniaListConverter`1[[{type},{type.Assembly.GetName().Name}]]\" Dynamic=\"Required All\" />");
 ```
 
 ```XML
