@@ -19,7 +19,19 @@ Unhandled Exception: System.PlatformNotSupportedException: Operation is not supp
    at Core2D.Avalonia!<BaseAddress>+0x14ebc56
 ```
 
-when above issue is commented out by disabled STA the following errors is thrown:
+Workaroud in Program.cs:
+```C#
+//#if NET461
+//       [STAThread]
+//#endif
+        static void Main(string[] args)
+        {
+//#if !NET461
+//            Thread.CurrentThread.TrySetApartmentState(ApartmentState.STA);
+//#endif
+```
+
+When above issue is commented out by disabled STA the following errors is thrown:
 ```
 Exception has been thrown by the target of an invocation.
    at System.InvokeUtils.CallDynamicInvokeMethod(Object, IntPtr, Object, IntPtr, IntPtr, Object, Object[], BinderBundle, Boolean, Boolean, Boolean) + 0x3c0
