@@ -112,3 +112,11 @@ Set value of member '{clr-namespace:Avalonia.Styling;assembly=Avalonia.Styling}S
    at Avalonia.Markup.Xaml.PortableXaml.PropertyXamlMember.PropertyInvoker.SetValue(Object, Object) + 0x77
    at Portable.Xaml.XamlObjectWriterInternal.SetValue(XamlMember, Object, Object) + 0x4a
 ```
+
+trying to add to rd.xml
+```XML
+        <!-- <Assembly Name="Avalonia.Markup.Xaml" Dynamic="Required All" /> -->
+        <Assembly Name="Avalonia.Markup.Xaml" Dynamic="Required All">
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Thickness,Avalonia.Visuals]]" Dynamic="Required All" />
+        </Assembly>
+```
