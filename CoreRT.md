@@ -167,3 +167,15 @@ next issue:
 ```
 'Avalonia.Collections.AvaloniaListConverter<System.Double>' is missing metadata. For more information, please visit http://go.microsoft.com/fwlink/?LinkID=392859
 ```
+
+```C#
+Console.WriteLine($"<Type Name=\"Avalonia.Collections.AvaloniaListConverter`1[[{type},{type.Assembly.GetName().Name}]]\" Dynamic=\"Required All\" />");
+```
+
+https://github.com/AvaloniaUI/Avalonia/blob/02d3b6fd7a1106ce1cf14aaa491f17aa01a733ed/src/Markup/Avalonia.Markup.Xaml/AvaloniaTypeConverters.cs#L58
+
+```XML
+        <Assembly Name="Avalonia.Base" Dynamic="Required All" >
+            <Type Name="Avalonia.Collections.AvaloniaListConverter`1[[Avalonia.Collections.AvaloniaList`1[[System.Double,System.Private.CoreLib]],Avalonia.Base]]" Dynamic="Required All" />
+        </Assembly>
+```
