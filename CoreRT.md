@@ -169,7 +169,7 @@ next issue:
 ```
 
 ```C#
-Console.WriteLine($"<Type Name=\"Avalonia.Collections.AvaloniaListConverter`1[[{type},{type.Assembly.GetName().Name}]]\" Dynamic=\"Required All\" />");
+Console.WriteLine($"<Type Name=\"Avalonia.Collections.AvaloniaListConverter`1[[{type.GetGenericTypeDefinition()},{type.GetGenericTypeDefinition().Assembly.GetName().Name}]]\" Dynamic=\"Required All\" />");
 ```
 
 https://github.com/AvaloniaUI/Avalonia/blob/02d3b6fd7a1106ce1cf14aaa491f17aa01a733ed/src/Markup/Avalonia.Markup.Xaml/AvaloniaTypeConverters.cs#L58
