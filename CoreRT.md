@@ -162,3 +162,8 @@ Console.WriteLine($"<Type Name=\"Avalonia.Markup.Xaml.Converters.ParseTypeConver
             <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Media.PathGeometry,Avalonia.Visuals]]" Dynamic="Required All" />
         </Assembly>
 ```
+
+next issue:
+```
+'Avalonia.Collections.AvaloniaListConverter<System.Double>' is missing metadata. For more information, please visit http://go.microsoft.com/fwlink/?LinkID=392859
+```
