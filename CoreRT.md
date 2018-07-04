@@ -176,6 +176,6 @@ https://github.com/AvaloniaUI/Avalonia/blob/02d3b6fd7a1106ce1cf14aaa491f17aa01a7
 
 ```XML
         <Assembly Name="Avalonia.Base" Dynamic="Required All" >
-            <Type Name="Avalonia.Collections.AvaloniaListConverter`1[[Avalonia.Collections.AvaloniaList`1[[System.Double,System.Private.CoreLib]],Avalonia.Base]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Collections.AvaloniaListConverter`1[[System.Double,System.Private.CoreLib]]" Dynamic="Required All" />
         </Assembly>
 ```
