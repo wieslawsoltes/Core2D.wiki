@@ -124,3 +124,7 @@ https://github.com/dotnet/corert/blob/master/samples/WebApi/rd.xml#L48
             <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Thickness,Avalonia.Visuals]]" Dynamic="Required All" />
         </Assembly>
 ```
+does not fix all the generic cases:
+```
+'Avalonia.Markup.Xaml.Converters.ParseTypeConverter<Avalonia.CornerRadius>' is missing metadata. For more information, please visit http://go.microsoft.com/fwlink/?LinkID=392859
+```
