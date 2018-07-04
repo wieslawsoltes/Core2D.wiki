@@ -113,7 +113,7 @@ Set value of member '{clr-namespace:Avalonia.Styling;assembly=Avalonia.Styling}S
    at Portable.Xaml.XamlObjectWriterInternal.SetValue(XamlMember, Object, Object) + 0x4a
 ```
 
-trying to add to rd.xml
+trying to add to rd.xml based on https://github.com/dotnet/corert/blob/master/samples/WebApi/rd.xml#L48
 ```XML
         <!-- <Assembly Name="Avalonia.Markup.Xaml" Dynamic="Required All" /> -->
         <Assembly Name="Avalonia.Markup.Xaml" Dynamic="Required All">
