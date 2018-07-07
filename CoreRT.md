@@ -280,3 +280,4 @@ EETypeRva:0x0373CCE8 is missing delegate marshalling data. To enable delegate ma
 Looks like issue:
 * https://github.com/dotnet/corert/issues/6060
 * https://github.com/dotnet/corert/pull/6067
+* Using version `<PackageReference Include="Microsoft.DotNet.ILCompiler" Version="1.0.0-alpha-26630-01" />`
