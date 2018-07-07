@@ -47,6 +47,17 @@ Unhandled Exception: System.Exception: Method '[Avalonia.Win32]Avalonia.Win32.In
    at Core2D.Avalonia!<BaseAddress>+0x1475a4b
 ```
 
+### Menus
+
+Menus and window maximizing also does not work with CoreRT.
+
+```
+Unhandled Exception: System.Exception: Method '[Avalonia.Win32]Avalonia.Win32.Interop.UnmanagedMethods.GetMonitorInfo(native int,MONITORINFO)' requires non-trivial marshalling that is not yet supported by this compiler.
+   at Avalonia.Win32.Interop.UnmanagedMethods.GetMonitorInfo(IntPtr, UnmanagedMethods.MONITORINFO) + 0x23
+   at Avalonia.Win32.ScreenImpl.<>c__DisplayClass4_0.<get_AllScreens>b__0(IntPtr, IntPtr, Rect&, IntPtr) + 0x82
+   at Core2D.Avalonia!<BaseAddress>+0x1475a4b
+```
+
 # STA
 
 ```
