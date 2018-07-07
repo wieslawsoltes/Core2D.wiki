@@ -281,3 +281,23 @@ Looks like issue:
 * https://github.com/dotnet/corert/issues/6060
 * https://github.com/dotnet/corert/pull/6067
 * Using version `<PackageReference Include="Microsoft.DotNet.ILCompiler" Version="1.0.0-alpha-26630-01" />`
+
+Using older version of CoreRT:
+```
+'Avalonia.Markup.Xaml.Converters.ParseTypeConverter<Avalonia.RelativeRect>' is missing metadata. For more information, please visit http://go.microsoft.com/fwlink/?LinkID=392859
+   at System.Reflection.Runtime.TypeInfos.RuntimeConstructedGenericTypeInfo.ConstructedGenericTypeTable.Factory(RuntimeConstructedGenericTypeInfo.UnificationKey) + 0x130
+   at System.Collections.Concurrent.ConcurrentUnifierWKeyed`2.GetOrAdd(K) + 0x8c
+   at System.Reflection.Runtime.TypeInfos.RuntimeConstructedGenericTypeInfo.GetRuntimeConstructedGenericTypeInfo(RuntimeTypeInfo, RuntimeTypeInfo[], RuntimeTypeHandle) + 0x48
+   at Avalonia.Markup.Xaml.AvaloniaTypeConverters.GetTypeConverter(Type) + 0x168
+   at Avalonia.Markup.Xaml.PortableXaml.AvaloniaTypeAttributeProvider.GetCustomAttributes(Type, Boolean) + 0x12b
+   at Portable.Xaml.TypeExtensionMethods.GetCustomAttribute[T](ICustomAttributeProvider, Boolean) + 0x47
+   at Portable.Xaml.XamlType.LookupTypeConverter() + 0x4a
+   at Portable.Xaml.XamlType.get_TypeConverter() + 0x20
+   at Portable.Xaml.XamlType.CanConvertFrom(XamlType) + 0x2f
+   at Portable.Xaml.XamlMember.LookupRequiresChildNode() + 0x64
+   at Portable.Xaml.XamlMember.get_RequiresChildNode() + 0x73
+   at Portable.Xaml.TypeExtensionMethods.CompareMembers(XamlMember, XamlMember) + 0xf9
+   at System.Collections.Generic.ArraySortHelper`1.InsertionSort(T[], Int32, Int32, Comparison`1) + 0x99
+   at System.Collections.Generic.ArraySortHelper`1.IntrospectiveSort(T[], Int32, Int32, Comparison`1) + 0x5c
+   at System.Collections.Generic.ArraySortHelper`1.Sort(T[], Int32, Int32, IComparer`1) + 0x74
+```
