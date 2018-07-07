@@ -36,9 +36,18 @@ Unable to load DLL 'libSkiaSharp': The specified module could not be found.
    at Portable.Xaml.XamlObjectWriterInternal.GetCorrectlyTypedValue(XamlMember, XamlType, Object) + 0x281
 ```
 
-# Status
+# GetMonitorInfo
 
-### STA
+Probably related to `WindowStartupLocation="CenterScreen"` being used for `Widnow`.
+
+```
+Unhandled Exception: System.Exception: Method '[Avalonia.Win32]Avalonia.Win32.Interop.UnmanagedMethods.GetMonitorInfo(native int,MONITORINFO)' requires non-trivial marshalling that is not yet supported by this compiler.
+   at Avalonia.Win32.Interop.UnmanagedMethods.GetMonitorInfo(IntPtr, UnmanagedMethods.MONITORINFO) + 0x23
+   at Avalonia.Win32.ScreenImpl.<>c__DisplayClass4_0.<get_AllScreens>b__0(IntPtr, IntPtr, Rect&, IntPtr) + 0x82
+   at Core2D.Avalonia!<BaseAddress>+0x1475a4b
+```
+
+# STA
 
 ```
 Unhandled Exception: System.PlatformNotSupportedException: Operation is not supported on this platform.
@@ -61,76 +70,13 @@ Workaroud in Program.cs:
 
 or just use only `[STAThread]` attribute for `Main`.
 
-### ParseTypeConverter<T>
+### ParseTypeConverter
+
+Using generic class `ParseTypeConverter<T>` causes exceptions when rd.xml for that T type is missing.
 
 When STA issue is commented out by disabled STA the following errors is thrown:
+
 ```
-Exception has been thrown by the target of an invocation.
-   at System.InvokeUtils.CallDynamicInvokeMethod(Object, IntPtr, Object, IntPtr, IntPtr, Object, Object[], BinderBundle, Boolean, Boolean, Boolean) + 0x3c0
-   at Internal.Reflection.Execution.MethodInvokers.VirtualMethodInvoker.Invoke(Object, Object[], BinderBundle, Boolean) + 0x8a
-   at Internal.Reflection.Core.Execution.MethodInvoker.Invoke(Object, Object[], Binder, BindingFlags, CultureInfo) + 0x45
-   at System.Reflection.Runtime.MethodInfos.RuntimeMethodInfo.Invoke(Object, BindingFlags, Binder, Object[], CultureInfo) + 0x5d
-   at Portable.Xaml.Schema.XamlTypeInvoker.<>c__DisplayClass18_0.<CreateAddDelegate>b__0(Object, Object) + 0x4c
-   at Portable.Xaml.Schema.XamlTypeInvoker.AddToCollection(Object, Object) + 0x141
-   at Portable.Xaml.XamlObjectWriterInternal.AddToCollectionIfAppropriate(XamlType, XamlMember, Object, Object, Object) + 0xf0
-   at Portable.Xaml.XamlObjectWriterInternal.StoreAppropriatelyTypedValue(XamlWriterInternalBase.ObjectState, XamlWriterInternalBase.MemberAndValue, Object, Object) + 0x1c5
-   at Portable.Xaml.XamlObjectWriterInternal.OnWriteEndObject() + 0x2be
-   at Portable.Xaml.XamlWriterInternalBase.WriteEndObject() + 0x39
-   at Portable.Xaml.XamlServices.Transform(XamlReader, XamlWriter, Boolean) + 0x4e
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.LoadFromReader(XamlReader, AvaloniaXamlContext, IAmbientProvider) + 0x3a
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Stream, Assembly, Object, Uri) + 0x97
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Type, Object) + 0x170
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Object) + 0x5d
-   at Avalonia.Controls.AppBuilderBase`1.Setup() + 0xe4
-   at Core2D.Avalonia.Program.Main(String[]) + 0x2d9
-
-Error loading xaml at resm:Avalonia.Themes.Default.DefaultTheme.xaml?assembly=Avalonia.Themes.Default: Error loading xaml at resm:Avalonia.Themes.Default.ToolTip.xaml?assembly=Avalonia.Themes.Default: Set value of
-member '{clr-namespace:Avalonia.Styling;assembly=Avalonia.Styling}Setter.Value' threw an exception
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Uri, Uri, Object) + 0x171
-   at Avalonia.Markup.Xaml.Styling.StyleInclude.get_Loaded() + 0x3b
-   at Avalonia.Markup.Xaml.Styling.StyleInclude.Avalonia.Styling.ISetStyleParent.NotifyResourcesChanged(ResourcesChangedEventArgs) + 0xc
-   at Avalonia.Styling.Styles.<.ctor>b__2_0(IStyle) + 0x62
-   at Avalonia.Collections.AvaloniaListExtensions.<>c__DisplayClass1_0`1.<ForEachItem>g__Add|0(Int32, IList) + 0x92
-   at Avalonia.Collections.AvaloniaList`1.NotifyAdd(IList, Int32) + 0x51
-   at Core2D.Avalonia!<BaseAddress>+0x164f4a0
-   at System.InvokeUtils.CallDynamicInvokeMethod(Object, IntPtr, Object, IntPtr, IntPtr, Object, Object[], BinderBundle, Boolean, Boolean, Boolean) + 0x1dc
-
-Error loading xaml at resm:Avalonia.Themes.Default.ToolTip.xaml?assembly=Avalonia.Themes.Default: Set value of member '{clr-namespace:Avalonia.Styling;assembly=Avalonia.Styling}Setter.Value' threw an exception
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Uri, Uri, Object) + 0x171
-   at Avalonia.Markup.Xaml.Styling.StyleInclude.get_Loaded() + 0x3b
-   at Avalonia.Markup.Xaml.Styling.StyleInclude.Avalonia.Styling.ISetStyleParent.NotifyResourcesChanged(ResourcesChangedEventArgs) + 0xc
-   at Avalonia.Styling.Styles.<.ctor>b__2_0(IStyle) + 0x62
-   at Avalonia.Collections.AvaloniaListExtensions.<>c__DisplayClass1_0`1.<ForEachItem>g__Add|0(Int32, IList) + 0x92
-   at Avalonia.Collections.AvaloniaList`1.NotifyAdd(IList, Int32) + 0x51
-   at Core2D.Avalonia!<BaseAddress>+0x164f4a0
-   at System.InvokeUtils.CallDynamicInvokeMethod(Object, IntPtr, Object, IntPtr, IntPtr, Object, Object[], BinderBundle, Boolean, Boolean, Boolean) + 0x1dc
---- End of stack trace from previous location where exception was thrown ---
-   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw() + 0x1f
-   at System.Linq.Expressions.Interpreter.MethodInfoCallInstruction.Run(InterpretedFrame) + 0x1d2
-   at System.Linq.Expressions.Interpreter.Interpreter.Run(InterpretedFrame) + 0x2d
-   at System.Linq.Expressions.Interpreter.LightLambda.RunVoid(Object[]) + 0x7a
-   at Core2D.Avalonia!<BaseAddress>+0x1114380
-   at Portable.Xaml.MemberExpressionExtensions.<>c__DisplayClass8_0.<BuildCallExpression>b__0(Object, Object) + 0xa3
-   at Portable.Xaml.Schema.XamlTypeInvoker.AddToCollection(Object, Object) + 0xd6
-   at Portable.Xaml.XamlObjectWriterInternal.AddToCollectionIfAppropriate(XamlType, XamlMember, Object, Object, Object) + 0xf0
-   at Portable.Xaml.XamlObjectWriterInternal.StoreAppropriatelyTypedValue(XamlWriterInternalBase.ObjectState, XamlWriterInternalBase.MemberAndValue, Object, Object) + 0x1c5
-   at Portable.Xaml.XamlObjectWriterInternal.OnWriteEndObject() + 0x2be
-   at Portable.Xaml.XamlWriterInternalBase.WriteEndObject() + 0x39
-   at Portable.Xaml.XamlServices.Transform(XamlReader, XamlWriter, Boolean) + 0x4e
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.LoadFromReader(XamlReader, AvaloniaXamlContext, IAmbientProvider) + 0x3a
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Stream, Assembly, Object, Uri) + 0x97
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Uri, Uri, Object) + 0x9f
-
-Set value of member '{clr-namespace:Avalonia.Styling;assembly=Avalonia.Styling}Setter.Value' threw an exception
-   at Portable.Xaml.XamlObjectWriterInternal.SetValue(XamlMember, Object, Object) + 0x8b
-   at Portable.Xaml.XamlObjectWriterInternal.SetValue(XamlMember, Object) + 0xc5
-   at Portable.Xaml.XamlObjectWriterInternal.OnWriteEndMember() + 0x307
-   at Portable.Xaml.XamlWriterInternalBase.WriteEndMember() + 0x2a
-   at Portable.Xaml.XamlServices.Transform(XamlReader, XamlWriter, Boolean) + 0x4e
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.LoadFromReader(XamlReader, AvaloniaXamlContext, IAmbientProvider) + 0x3a
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Stream, Assembly, Object, Uri) + 0x97
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Uri, Uri, Object) + 0x9f
-
 'Avalonia.Markup.Xaml.Converters.ParseTypeConverter<Avalonia.Thickness>' is missing metadata. For more information, please visit http://go.microsoft.com/fwlink/?LinkID=392859
    at System.Reflection.Runtime.TypeInfos.RuntimeConstructedGenericTypeInfo.ConstructedGenericTypeTable.Factory(RuntimeConstructedGenericTypeInfo.UnificationKey) + 0x130
    at System.Collections.Concurrent.ConcurrentUnifierWKeyed`2.GetOrAdd(K) + 0x8c
@@ -145,7 +91,7 @@ Set value of member '{clr-namespace:Avalonia.Styling;assembly=Avalonia.Styling}S
    at Portable.Xaml.XamlObjectWriterInternal.SetValue(XamlMember, Object, Object) + 0x4a
 ```
 
-trying to add to rd.xml based on:
+Add to rd.xml based on:
 https://github.com/dotnet/corert/blob/master/samples/WebApi/rd.xml#L48
 ```XML
 <Type Name="Microsoft.AspNetCore.Hosting.Internal.StartupLoader+ConfigureServicesDelegateBuilder`1[[System.Object,System.Private.CoreLib]]" Dynamic="Required All" />
@@ -192,10 +138,12 @@ Console.WriteLine($"<Type Name=\"Avalonia.Collections.AvaloniaListConverter`1[[{
             <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Point,Avalonia.Visuals]]" Dynamic="Required All" />
             <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Media.Color,Avalonia.Visuals]]" Dynamic="Required All" />
             <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.Media.PathGeometry,Avalonia.Visuals]]" Dynamic="Required All" />
+            <Type Name="Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1[[Avalonia.RelativeRect,Avalonia.Visuals]]" Dynamic="Required All" />
         </Assembly>
 ```
 
-next issue:
+next issue is same as with ParseTypeConverter:
+
 ```
 'Avalonia.Collections.AvaloniaListConverter<System.Double>' is missing metadata. For more information, please visit http://go.microsoft.com/fwlink/?LinkID=392859
 ```
@@ -212,86 +160,9 @@ https://github.com/AvaloniaUI/Avalonia/blob/02d3b6fd7a1106ce1cf14aaa491f17aa01a7
         </Assembly>
 ```
 
-more:
+### Marshalling Data
+
 ```
-Exception has been thrown by the target of an invocation.
-   at System.InvokeUtils.CallDynamicInvokeMethod(Object, IntPtr, Object, IntPtr, IntPtr, Object, Object[], BinderBundle, Boolean, Boolean, Boolean) + 0x3c0
-   at Internal.Reflection.Execution.MethodInvokers.VirtualMethodInvoker.Invoke(Object, Object[], BinderBundle, Boolean) + 0x8a
-   at Internal.Reflection.Core.Execution.MethodInvoker.Invoke(Object, Object[], Binder, BindingFlags, CultureInfo) + 0x45
-   at System.Reflection.Runtime.MethodInfos.RuntimeMethodInfo.Invoke(Object, BindingFlags, Binder, Object[], CultureInfo) + 0x5d
-   at Portable.Xaml.Schema.XamlTypeInvoker.<>c__DisplayClass18_0.<CreateAddDelegate>b__0(Object, Object) + 0x4c
-   at Portable.Xaml.Schema.XamlTypeInvoker.AddToCollection(Object, Object) + 0x141
-   at Portable.Xaml.XamlObjectWriterInternal.AddToCollectionIfAppropriate(XamlType, XamlMember, Object, Object, Object) + 0xf0
-   at Portable.Xaml.XamlObjectWriterInternal.StoreAppropriatelyTypedValue(XamlWriterInternalBase.ObjectState, XamlWriterInternalBase.MemberAndValue, Object, Object) + 0x1c5
-   at Portable.Xaml.XamlObjectWriterInternal.OnWriteEndObject() + 0x2be
-   at Portable.Xaml.XamlWriterInternalBase.WriteEndObject() + 0x39
-   at Portable.Xaml.XamlServices.Transform(XamlReader, XamlWriter, Boolean) + 0x4e
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.LoadFromReader(XamlReader, AvaloniaXamlContext, IAmbientProvider) + 0x3a
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Stream, Assembly, Object, Uri) + 0x97
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Type, Object) + 0x170
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Object) + 0x5d
-   at Avalonia.Controls.AppBuilderBase`1.Setup() + 0xe4
-   at Core2D.Avalonia.Program.Main(String[]) + 0x2d9
-
-Error loading xaml at resm:Avalonia.Themes.Default.DefaultTheme.xaml?assembly=Avalonia.Themes.Default: Error loading xaml at resm:Avalonia.Themes.Default.CalendarItem.xaml?assembly=Avalonia.Themes.Default: Could not convert object 'Template' (of type System.String) to {clr-namespace:Avalonia;assembly=Avalonia.Base}AvaloniaProperty: A type initializer threw an exception. To determine which type, inspect the InnerException's StackTrace property.
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Uri, Uri, Object) + 0x171
-   at Avalonia.Markup.Xaml.Styling.StyleInclude.get_Loaded() + 0x3b
-   at Avalonia.Markup.Xaml.Styling.StyleInclude.Avalonia.Styling.ISetStyleParent.NotifyResourcesChanged(ResourcesChangedEventArgs) + 0xc
-   at Avalonia.Styling.Styles.<.ctor>b__2_0(IStyle) + 0x62
-   at Avalonia.Collections.AvaloniaListExtensions.<>c__DisplayClass1_0`1.<ForEachItem>g__Add|0(Int32, IList) + 0x92
-   at Avalonia.Collections.AvaloniaList`1.NotifyAdd(IList, Int32) + 0x51
-   at Core2D.Avalonia!<BaseAddress>+0x1653c08
-   at System.InvokeUtils.CallDynamicInvokeMethod(Object, IntPtr, Object, IntPtr, IntPtr, Object, Object[], BinderBundle, Boolean, Boolean, Boolean) + 0x1dc
-
-Error loading xaml at resm:Avalonia.Themes.Default.CalendarItem.xaml?assembly=Avalonia.Themes.Default: Could not convert object 'Template' (of type System.String) to {clr-namespace:Avalonia;assembly=Avalonia.Base}AvaloniaProperty: A type initializer threw an exception. To determine which type, inspect the InnerException's StackTrace property.
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Uri, Uri, Object) + 0x171
-   at Avalonia.Markup.Xaml.Styling.StyleInclude.get_Loaded() + 0x3b
-   at Avalonia.Markup.Xaml.Styling.StyleInclude.Avalonia.Styling.ISetStyleParent.NotifyResourcesChanged(ResourcesChangedEventArgs) + 0xc
-   at Avalonia.Styling.Styles.<.ctor>b__2_0(IStyle) + 0x62
-   at Avalonia.Collections.AvaloniaListExtensions.<>c__DisplayClass1_0`1.<ForEachItem>g__Add|0(Int32, IList) + 0x92
-   at Avalonia.Collections.AvaloniaList`1.NotifyAdd(IList, Int32) + 0x51
-   at Core2D.Avalonia!<BaseAddress>+0x1653c08
-   at System.InvokeUtils.CallDynamicInvokeMethod(Object, IntPtr, Object, IntPtr, IntPtr, Object, Object[], BinderBundle, Boolean, Boolean, Boolean) + 0x1dc
---- End of stack trace from previous location where exception was thrown ---
-   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw() + 0x1f
-   at System.Linq.Expressions.Interpreter.MethodInfoCallInstruction.Run(InterpretedFrame) + 0x1d2
-   at System.Linq.Expressions.Interpreter.Interpreter.Run(InterpretedFrame) + 0x2d
-   at System.Linq.Expressions.Interpreter.LightLambda.RunVoid(Object[]) + 0x7a
-   at Core2D.Avalonia!<BaseAddress>+0x1114380
-   at Portable.Xaml.MemberExpressionExtensions.<>c__DisplayClass8_0.<BuildCallExpression>b__0(Object, Object) + 0xa3
-   at Portable.Xaml.Schema.XamlTypeInvoker.AddToCollection(Object, Object) + 0xd6
-   at Portable.Xaml.XamlObjectWriterInternal.AddToCollectionIfAppropriate(XamlType, XamlMember, Object, Object, Object) + 0xf0
-   at Portable.Xaml.XamlObjectWriterInternal.StoreAppropriatelyTypedValue(XamlWriterInternalBase.ObjectState, XamlWriterInternalBase.MemberAndValue, Object, Object) + 0x1c5
-   at Portable.Xaml.XamlObjectWriterInternal.OnWriteEndObject() + 0x2be
-   at Portable.Xaml.XamlWriterInternalBase.WriteEndObject() + 0x39
-   at Portable.Xaml.XamlServices.Transform(XamlReader, XamlWriter, Boolean) + 0x4e
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.LoadFromReader(XamlReader, AvaloniaXamlContext, IAmbientProvider) + 0x3a
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Stream, Assembly, Object, Uri) + 0x97
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Uri, Uri, Object) + 0x9f
-
-Could not convert object 'Template' (of type System.String) to {clr-namespace:Avalonia;assembly=Avalonia.Base}AvaloniaProperty: A type initializer threw an exception. To determine which type, inspect the InnerException's StackTrace property.
-   at Portable.Xaml.XamlObjectWriterInternal.GetCorrectlyTypedValue(XamlMember, XamlType, Object) + 0x3cf
-   at Portable.Xaml.XamlObjectWriterInternal.StoreAppropriatelyTypedValue(XamlWriterInternalBase.ObjectState, XamlWriterInternalBase.MemberAndValue, Object, Object) + 0x1fa
-   at Portable.Xaml.XamlObjectWriterInternal.OnWriteValue(Object) + 0x8a
-   at Portable.Xaml.XamlServices.Transform(XamlReader, XamlWriter, Boolean) + 0x4e
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.LoadFromReader(XamlReader, AvaloniaXamlContext, IAmbientProvider) + 0x3a
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Stream, Assembly, Object, Uri) + 0x97
-   at Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(Uri, Uri, Object) + 0x9f
-
-A type initializer threw an exception. To determine which type, inspect the InnerException's StackTrace property.
-   at System.Runtime.CompilerServices.ClassConstructorRunner.EnsureClassConstructorRun(StaticClassConstructionContext*) + 0x18c
-   at System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(RuntimeTypeHandle) + 0x30
-   at Avalonia.AvaloniaPropertyRegistry.GetRegistered(Type) + 0x96
-   at Avalonia.AvaloniaPropertyRegistry.FindRegistered(Type, String) + 0x7e
-   at Avalonia.Markup.Xaml.Converters.AvaloniaPropertyTypeConverter.ConvertFrom(ITypeDescriptorContext, CultureInfo, Object) + 0xc0
-   at Portable.Xaml.XamlObjectWriterInternal.GetCorrectlyTypedValue(XamlMember, XamlType, Object) + 0x281
-
-A type initializer threw an exception. To determine which type, inspect the InnerException's StackTrace property.
-   at System.Runtime.CompilerServices.ClassConstructorRunner.EnsureClassConstructorRun(StaticClassConstructionContext*) + 0x18c
-   at System.Runtime.CompilerServices.ClassConstructorRunner.CheckStaticClassConstructionReturnGCStaticBase(StaticClassConstructionContext*, Object) + 0xc
-   at Avalonia.Controls.Primitives.CalendarItem..cctor() + 0x24
-   at System.Runtime.CompilerServices.ClassConstructorRunner.EnsureClassConstructorRun(StaticClassConstructionContext*) + 0xd8
-
 EETypeRva:0x0373CCE8 is missing delegate marshalling data. To enable delegate marshalling data, add a MarshalDelegate directive to the application rd.xml file. For more information, please visit http://go.microsoft.com/fwlink/?LinkID=393965
    at Internal.Runtime.CompilerHelpers.RuntimeInteropData.GetDelegateMarshallingStub(RuntimeTypeHandle, Boolean) + 0x91
    at System.Runtime.InteropServices.PInvokeMarshal.AllocateThunk(Delegate) + 0x7b
@@ -311,7 +182,8 @@ Looks like issue:
 * https://github.com/dotnet/corert/pull/6067
 * Using version `<PackageReference Include="Microsoft.DotNet.ILCompiler" Version="1.0.0-alpha-26630-01" />`
 
-Using older version of CoreRT:
+Fix: Using older version of CoreRT:
+
 ```
 'Avalonia.Markup.Xaml.Converters.ParseTypeConverter<Avalonia.RelativeRect>' is missing metadata. For more information, please visit http://go.microsoft.com/fwlink/?LinkID=392859
    at System.Reflection.Runtime.TypeInfos.RuntimeConstructedGenericTypeInfo.ConstructedGenericTypeTable.Factory(RuntimeConstructedGenericTypeInfo.UnificationKey) + 0x130
