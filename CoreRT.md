@@ -13,7 +13,32 @@ dotnet publish .\src\Core2D.Avalonia\Core2D.Avalonia.csproj -r win-x64 -c Releas
 .\src\Core2D.Avalonia\bin\AnyCPU\Release\netcoreapp2.1\win-x64\publish\Core2D.Avalonia.exe
 ```
 
+# SkiaSharp
+
+Copy to publish directory:
+```
+c:\Users\<USERNAME>\.nuget\packages\skiasharp\1.60.0\runtimes\win7-x64\native\libSkiaSharp.dll
+```
+
+```
+Unable to load DLL 'libSkiaSharp': The specified module could not be found.
+   at Internal.Runtime.CompilerHelpers.InteropHelpers.FixupModuleCell(InteropHelpers.ModuleFixupCell*) + 0x77
+   at Internal.Runtime.CompilerHelpers.InteropHelpers.ResolvePInvokeSlow(InteropHelpers.MethodFixupCell*) + 0x1c
+   at SkiaSharp.SkiaApi.sk_path_new() + 0x37
+   at SkiaSharp.SKPath..ctor() + 0x14
+   at Avalonia.Skia.StreamGeometryImpl..ctor() + 0x18
+   at Avalonia.Skia.PlatformRenderInterface.CreateStreamGeometry() + 0x14
+   at Avalonia.Media.StreamGeometry.CreateDefiningGeometry() + 0x3a
+   at Avalonia.Media.Geometry.get_PlatformImpl() + 0x1f
+   at Avalonia.Media.StreamGeometry.Open() + 0x18
+   at Avalonia.Media.StreamGeometry.Parse(String) + 0x36
+   at Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1.ConvertFrom(ITypeDescriptorContext, CultureInfo, Object) + 0x49
+   at Portable.Xaml.XamlObjectWriterInternal.GetCorrectlyTypedValue(XamlMember, XamlType, Object) + 0x281
+```
+
 # Status
+
+### STA
 
 ```
 Unhandled Exception: System.PlatformNotSupportedException: Operation is not supported on this platform.
@@ -34,7 +59,11 @@ Workaroud in Program.cs:
 //#endif
 ```
 
-When above issue is commented out by disabled STA the following errors is thrown:
+or just use only `[STAThread]` attribute for `Main`.
+
+### ParseTypeConverter<T>
+
+When STA issue is commented out by disabled STA the following errors is thrown:
 ```
 Exception has been thrown by the target of an invocation.
    at System.InvokeUtils.CallDynamicInvokeMethod(Object, IntPtr, Object, IntPtr, IntPtr, Object, Object[], BinderBundle, Boolean, Boolean, Boolean) + 0x3c0
@@ -300,27 +329,4 @@ Using older version of CoreRT:
    at System.Collections.Generic.ArraySortHelper`1.InsertionSort(T[], Int32, Int32, Comparison`1) + 0x99
    at System.Collections.Generic.ArraySortHelper`1.IntrospectiveSort(T[], Int32, Int32, Comparison`1) + 0x5c
    at System.Collections.Generic.ArraySortHelper`1.Sort(T[], Int32, Int32, IComparer`1) + 0x74
-```
-
-# SkiaSharp
-
-Copy to publish directory:
-```
-c:\Users\<USERNAME>\.nuget\packages\skiasharp\1.60.0\runtimes\win7-x64\native\libSkiaSharp.dll
-```
-
-```
-Unable to load DLL 'libSkiaSharp': The specified module could not be found.
-   at Internal.Runtime.CompilerHelpers.InteropHelpers.FixupModuleCell(InteropHelpers.ModuleFixupCell*) + 0x77
-   at Internal.Runtime.CompilerHelpers.InteropHelpers.ResolvePInvokeSlow(InteropHelpers.MethodFixupCell*) + 0x1c
-   at SkiaSharp.SkiaApi.sk_path_new() + 0x37
-   at SkiaSharp.SKPath..ctor() + 0x14
-   at Avalonia.Skia.StreamGeometryImpl..ctor() + 0x18
-   at Avalonia.Skia.PlatformRenderInterface.CreateStreamGeometry() + 0x14
-   at Avalonia.Media.StreamGeometry.CreateDefiningGeometry() + 0x3a
-   at Avalonia.Media.Geometry.get_PlatformImpl() + 0x1f
-   at Avalonia.Media.StreamGeometry.Open() + 0x18
-   at Avalonia.Media.StreamGeometry.Parse(String) + 0x36
-   at Avalonia.Markup.Xaml.Converters.ParseTypeConverter`1.ConvertFrom(ITypeDescriptorContext, CultureInfo, Object) + 0x49
-   at Portable.Xaml.XamlObjectWriterInternal.GetCorrectlyTypedValue(XamlMember, XamlType, Object) + 0x281
 ```
