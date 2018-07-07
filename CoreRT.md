@@ -47,7 +47,7 @@ Unhandled Exception: System.Exception: Method '[Avalonia.Win32]Avalonia.Win32.In
    at Core2D.Avalonia!<BaseAddress>+0x1475a4b
 ```
 
-### Menus
+# Menus
 
 Menus and window maximizing also does not work with CoreRT.
 
@@ -56,6 +56,27 @@ Unhandled Exception: System.Exception: Method '[Avalonia.Win32]Avalonia.Win32.In
    at Avalonia.Win32.Interop.UnmanagedMethods.GetMonitorInfo(IntPtr, UnmanagedMethods.MONITORINFO) + 0x23
    at Avalonia.Win32.ScreenImpl.<>c__DisplayClass4_0.<get_AllScreens>b__0(IntPtr, IntPtr, Rect&, IntPtr) + 0x82
    at Core2D.Avalonia!<BaseAddress>+0x1475a4b
+```
+
+# File Dialogs
+
+Do not work.
+
+```
+Unhandled Exception: System.Exception: Method '[Avalonia.Win32]Avalonia.Win32.Interop.UnmanagedMethods.CoCreateInstance(Guid&,native int,int32,Guid&,object&)' requires non-trivial marshalling that is not yet supported by this compiler.
+   at Avalonia.Win32.Interop.UnmanagedMethods.CoCreateInstance(Guid&, IntPtr, Int32, Guid&, Object&) + 0x23
+   at Avalonia.Win32.SystemDialogImpl.<>c__DisplayClass0_0.<ShowFileDialogAsync>b__0() + 0xb1
+   at System.Threading.Tasks.Task`1.InnerInvoke() + 0x31
+   at System.Threading.Tasks.Task.Execute() + 0x1b
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw() + 0x1f
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task) + 0x43
+   at Core2D.Avalonia.Editor.AvaloniaProjectEditorPlatform.<OnOpen>d__2.MoveNext() + 0x263
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw() + 0x1f
+   at Avalonia.Threading.JobRunner.RunJobs(Nullable`1) + 0x72
+   at Avalonia.Win32.Win32Platform.WndProc(IntPtr, UInt32, IntPtr, IntPtr) + 0x7a
+   at Core2D.Avalonia!<BaseAddress>+0x147576f
 ```
 
 # STA
