@@ -38,7 +38,7 @@ Unable to load DLL 'libSkiaSharp': The specified module could not be found.
 
 # GetMonitorInfo
 
-Probably related to `WindowStartupLocation="CenterScreen"` being used for `Widnow`.
+Probably related to `WindowStartupLocation="CenterScreen"` being used for `Widnow`. Try removing all screen related code from Windows XAML like `WindowStartupLocation`.
 
 ```
 Unhandled Exception: System.Exception: Method '[Avalonia.Win32]Avalonia.Win32.Interop.UnmanagedMethods.GetMonitorInfo(native int,MONITORINFO)' requires non-trivial marshalling that is not yet supported by this compiler.
