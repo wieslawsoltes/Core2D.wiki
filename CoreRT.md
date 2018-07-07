@@ -1,3 +1,6 @@
+* https://github.com/dotnet/corert
+* https://dotnet.myget.org/feed/dotnet-core/package/nuget/Microsoft.DotNet.ILCompiler
+
 # Publish
 
 ```
@@ -275,6 +278,5 @@ EETypeRva:0x0373CCE8 is missing delegate marshalling data. To enable delegate ma
 ```
 
 Looks like issue:
-* https://github.com/dotnet/corert/issues/5374
-* https://github.com/BastianBlokland/hellotriangle-dotnet/commit/50b073eb7f8d624e33cf6bdd13f6e58ba3a50cc7
-* https://github.com/dotnet/corefx/blob/3b24c535852d19274362ad3dbc75e932b7d41766/src/Common/src/CoreLib/System/Globalization/CalendarData.Windows.cs#L154
+* https://github.com/dotnet/corert/issues/6060
+* https://github.com/dotnet/corert/pull/6067
