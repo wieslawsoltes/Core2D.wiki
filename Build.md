@@ -33,14 +33,12 @@ $ pwsh -File build.ps1 -BuildSources -TestSources -BuildApps -DisabledFrameworks
 Open up a Powershell prompt and execute:
 ```PowerShell
 cd src/Core2D.Avalonia
-dotnet restore
 dotnet build
 ```
 
 Open up a terminal prompt and execute:
 ```Bash
 cd src/Core2D.Avalonia
-dotnet restore
 dotnet build
 ```
 
@@ -51,21 +49,18 @@ You can publish self-contained `Core2D` application and all of its dependencies 
 Open up a Powershell prompt and execute:
 ```PowerShell
 cd src/Core2D.Avalonia
-dotnet restore
 dotnet publish -r win7-x64 -o win7-x64
 ```
 
 Open up a Powershell prompt and execute:
 ```PowerShell
 cd src/Core2D.Avalonia
-dotnet restore
 dotnet publish -r win7-x86 -o win7-x86
 ```
 
 Open up a terminal prompt and execute:
 ```Bash
 cd src/Core2D.Avalonia
-dotnet restore
 dotnet publish -r ubuntu.14.04-x64 -o ubuntu.14.04-x64
 ```
 
