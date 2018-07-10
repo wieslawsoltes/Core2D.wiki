@@ -1,4 +1,7 @@
 * [Home](https://github.com/wieslawsoltes/Core2D/wiki)
+* Help
+  * [Data Formats](https://github.com/wieslawsoltes/Core2D/wiki/Data-Formats)
+  * [Keyboard Shortcuts](https://github.com/wieslawsoltes/Core2D/wiki/Keyboard-Shortcuts)
 * Development
   * [Publish](https://github.com/wieslawsoltes/Core2D/wiki/Publish)
   * [Linker](https://github.com/wieslawsoltes/Core2D/wiki/Linker)
