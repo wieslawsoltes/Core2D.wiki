@@ -12,32 +12,30 @@ git submodule update --init --recursive
 
 Open `Core2D.sln` in selected IDE and run `Build` command.
 
-### Build on Windows using script
-
-Open up a Powershell prompt and execute the bootstrapper script:
-```PowerShell
-PS> .\build.ps1 -BuildSources -TestSources -PackSources -BuildApps -PublishApps -CopyRedist -ZipApps
-```
-
-### Build on Linux/OSX using script
-
-Open up a terminal prompt and execute the bootstrapper script:
-```PowerShell
-$ pwsh -File build.ps1 -BuildSources -TestSources -BuildApps -DisabledFrameworks net461
-```
-
 ### Build using .NET Core
 
 * [.NET Core](https://www.microsoft.com/net/download/core) for `Windows`, `Linux` and `macOS` builds.
 
-Open up a Powershell prompt and execute:
-```PowerShell
-cd src/Core2D.Avalonia
-dotnet build
+#### Build on Windows using script
+
+Open up a command-line prompt and execute the commands:
+```
+dotnet tool install -g Cake.Tool --version 0.30.0
+dotnet cake build.cake -Target="Build"
 ```
 
-Open up a terminal prompt and execute:
-```Bash
+#### Build on Linux/OSX using script
+
+Open up a terminal prompt and execute the commands:
+```
+dotnet tool install -g Cake.Tool --version 0.30.0
+dotnet cake build.cake -Target="Build"
+```
+
+#### Build sample application
+
+Open up a command-line prompt and execute:
+```
 cd src/Core2D.Avalonia
 dotnet build
 ```
@@ -46,20 +44,20 @@ dotnet build
 
 You can publish self-contained `Core2D` application and all of its dependencies for one of the [.NET Core supported runtimes](https://docs.microsoft.com/en-us/dotnet/articles/core/rid-catalog). Below are few command-line examples.
 
-Open up a Powershell prompt and execute:
-```PowerShell
+Open up a command-line prompt and execute:
+```
 cd src/Core2D.Avalonia
 dotnet publish -r win7-x64 -o win7-x64
 ```
 
-Open up a Powershell prompt and execute:
-```PowerShell
+Open up a command-line prompt and execute:
+```
 cd src/Core2D.Avalonia
 dotnet publish -r win7-x86 -o win7-x86
 ```
 
-Open up a terminal prompt and execute:
-```Bash
+Open up a command-line prompt and execute:
+```
 cd src/Core2D.Avalonia
 dotnet publish -r ubuntu.14.04-x64 -o ubuntu.14.04-x64
 ```
