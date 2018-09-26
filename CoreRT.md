@@ -10,7 +10,7 @@ dotnet publish .\src\Core2D.UI.Avalonia\Core2D.UI.Avalonia.csproj -r win-x64 -c 
 # Run
 
 ```
-.\src\Core2D.UI.Avalonia\bin\AnyCPU\Release\netcoreapp2.1\win-x64\publish\Core2D.UI.Avalonia.exe
+.\src\Core2D.UI.Avalonia\bin\AnyCPU\Release\netcoreapp2.1\win-x64\native\Core2D.UI.Avalonia.exe
 ```
 
 # SkiaSharp
