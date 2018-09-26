@@ -19,6 +19,9 @@ Copy to publish directory:
 ```
 copy c:\Users\%USERNAME%\.nuget\packages\skiasharp\1.60.0\runtimes\win7-x64\native\libSkiaSharp.dll src\Core2D.UI.Avalonia\bin\AnyCPU\Release\netcoreapp2.1\win-x64\native
 ```
+```
+copy c:\Users\$env:UserName\.nuget\packages\skiasharp\1.60.0\runtimes\win7-x64\native\libSkiaSharp.dll src\Core2D.UI.Avalonia\bin\AnyCPU\Release\netcoreapp2.1\win-x64\native
+```
 
 ```
 Unable to load DLL 'libSkiaSharp': The specified module could not be found.
