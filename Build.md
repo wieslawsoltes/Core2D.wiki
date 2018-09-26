@@ -36,7 +36,7 @@ dotnet cake build.cake -Target="Build"
 
 Open up a command-line prompt and execute:
 ```
-cd src/Core2D.Avalonia
+cd src/Core2D.UI.Avalonia
 dotnet build
 ```
 
@@ -46,19 +46,19 @@ You can publish self-contained `Core2D` application and all of its dependencies 
 
 Open up a command-line prompt and execute:
 ```
-cd src/Core2D.Avalonia
+cd src/Core2D.UI.Avalonia
 dotnet publish -r win7-x64 -o win7-x64
 ```
 
 Open up a command-line prompt and execute:
 ```
-cd src/Core2D.Avalonia
+cd src/Core2D.UI.Avalonia
 dotnet publish -r win7-x86 -o win7-x86
 ```
 
 Open up a command-line prompt and execute:
 ```
-cd src/Core2D.Avalonia
+cd src/Core2D.UI.Avalonia
 dotnet publish -r ubuntu.14.04-x64 -o ubuntu.14.04-x64
 ```
 
@@ -83,13 +83,13 @@ Projects referencing `SkiaSharp` require `Visual C++ Runtime Files` from `Visual
 #### x86 Platform
 
 ```
-c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Redist\MSVC\14.14.26405\x86\Microsoft.VC150.CRT\msvcp140.dll
-c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Redist\MSVC\14.14.26405\x86\Microsoft.VC150.CRT\vcruntime140.dll
+c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Redist\MSVC\14.15.26706\x86\Microsoft.VC150.CRT\msvcp140.dll
+c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Redist\MSVC\14.15.26706\x86\Microsoft.VC150.CRT\vcruntime140.dll
 ```
 
 #### x64 Platform
 
 ```
-c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Redist\MSVC\14.14.26405\x64\Microsoft.VC150.CRT\msvcp140.dll
-c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Redist\MSVC\14.14.26405\x64\Microsoft.VC150.CRT\vcruntime140.dll
+c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Redist\MSVC\14.15.26706\x64\Microsoft.VC150.CRT\msvcp140.dll
+c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Redist\MSVC\14.15.26706\x64\Microsoft.VC150.CRT\vcruntime140.dll
 ```
