@@ -39,7 +39,25 @@ Unable to load DLL 'libSkiaSharp': The specified module could not be found.
    at Portable.Xaml.XamlObjectWriterInternal.GetCorrectlyTypedValue(XamlMember, XamlType, Object) + 0x281
 ```
 
+# SharpDX
+
+Does not work currently.
+
+```
+HRESULT: [0x800401F0], Module: [Unknown], ApiCode: [Unknown/Unknown], Message: Funkcja CoInitialize nie została wywołana.
+
+   at SharpDX.Result.CheckError() + 0x2e
+   at SharpDX.Utilities.CreateComInstance(Guid, Utilities.CLSCTX, Guid, ComObject) + 0x3c
+   at SharpDX.WIC.ImagingFactory..ctor() + 0x81
+   at Avalonia.Direct2D1.Direct2D1Platform.InitializeDirect2D() + 0x10a
+   at Avalonia.Direct2D1.Direct2D1Platform.Initialize() + 0x9
+   at Avalonia.Controls.AppBuilderBase`1.Setup() + 0xc1
+   at Core2D.UI.Avalonia.Program.Main(String[]) + 0x2d6
+```
+
 # GetMonitorInfo
+
+https://github.com/AvaloniaUI/Avalonia/issues/1923
 
 Probably related to `WindowStartupLocation="CenterScreen"` being used for `Widnow`. Try removing all screen related code from Windows XAML like `WindowStartupLocation`.
 
