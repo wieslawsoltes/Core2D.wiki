@@ -76,7 +76,7 @@ Unhandled Exception: System.Exception: Method '[Avalonia.Win32]Avalonia.Win32.In
    at Core2D.Avalonia!<BaseAddress>+0x147576f
 ```
 
-### ParseTypeConverter
+# ParseTypeConverter
 
 Using generic class `ParseTypeConverter<T>` causes exceptions when rd.xml for that T type is missing.
 
