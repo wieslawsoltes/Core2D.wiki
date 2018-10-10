@@ -55,37 +55,6 @@ HRESULT: [0x800401F0], Module: [Unknown], ApiCode: [Unknown/Unknown], Message: F
    at Core2D.UI.Avalonia.Program.Main(String[]) + 0x2d6
 ```
 
-# GetMonitorInfo
-
-https://github.com/AvaloniaUI/Avalonia/issues/1923
-
-Probably related to `WindowStartupLocation="CenterScreen"` being used for `Widnow`. Try removing all screen related code from Windows XAML like `WindowStartupLocation`.
-
-You can set screen related properties from code-behind:
-```C#
-#if !_CORERT
-            WindowStartupLocation = WindowStartupLocation.CenterScreen;
-#endif
-```
-
-```
-Unhandled Exception: System.Exception: Method '[Avalonia.Win32]Avalonia.Win32.Interop.UnmanagedMethods.GetMonitorInfo(native int,MONITORINFO)' requires non-trivial marshalling that is not yet supported by this compiler.
-   at Avalonia.Win32.Interop.UnmanagedMethods.GetMonitorInfo(IntPtr, UnmanagedMethods.MONITORINFO) + 0x23
-   at Avalonia.Win32.ScreenImpl.<>c__DisplayClass4_0.<get_AllScreens>b__0(IntPtr, IntPtr, Rect&, IntPtr) + 0x82
-   at Core2D.Avalonia!<BaseAddress>+0x1475a4b
-```
-
-# Menus
-
-Menus and window maximizing also does not work with CoreRT.
-
-```
-Unhandled Exception: System.Exception: Method '[Avalonia.Win32]Avalonia.Win32.Interop.UnmanagedMethods.GetMonitorInfo(native int,MONITORINFO)' requires non-trivial marshalling that is not yet supported by this compiler.
-   at Avalonia.Win32.Interop.UnmanagedMethods.GetMonitorInfo(IntPtr, UnmanagedMethods.MONITORINFO) + 0x23
-   at Avalonia.Win32.ScreenImpl.<>c__DisplayClass4_0.<get_AllScreens>b__0(IntPtr, IntPtr, Rect&, IntPtr) + 0x82
-   at Core2D.Avalonia!<BaseAddress>+0x1475a4b
-```
-
 # File Dialogs
 
 Do not work.
@@ -106,29 +75,6 @@ Unhandled Exception: System.Exception: Method '[Avalonia.Win32]Avalonia.Win32.In
    at Avalonia.Win32.Win32Platform.WndProc(IntPtr, UInt32, IntPtr, IntPtr) + 0x7a
    at Core2D.Avalonia!<BaseAddress>+0x147576f
 ```
-
-# STA
-
-```
-Unhandled Exception: System.PlatformNotSupportedException: Operation is not supported on this platform.
-   at Internal.Runtime.Augments.RuntimeThread.TrySetApartmentState(ApartmentState) + 0x1c
-   at Core2D.Avalonia.Program.Main(String[]) + 0x34
-   at Core2D.Avalonia!<BaseAddress>+0x14ebc56
-```
-
-Workaroud in Program.cs:
-```C#
-//#if NET461
-//       [STAThread]
-//#endif
-        static void Main(string[] args)
-        {
-//#if !NET461
-//            Thread.CurrentThread.TrySetApartmentState(ApartmentState.STA);
-//#endif
-```
-
-or just use only `[STAThread]` attribute for `Main`.
 
 ### ParseTypeConverter
 
@@ -218,47 +164,4 @@ https://github.com/AvaloniaUI/Avalonia/blob/02d3b6fd7a1106ce1cf14aaa491f17aa01a7
         <Assembly Name="Avalonia.Base" Dynamic="Required All" >
             <Type Name="Avalonia.Collections.AvaloniaListConverter`1[[System.Double,System.Private.CoreLib]]" Dynamic="Required All" />
         </Assembly>
-```
-
-### Marshalling Data
-
-```
-EETypeRva:0x0373CCE8 is missing delegate marshalling data. To enable delegate marshalling data, add a MarshalDelegate directive to the application rd.xml file. For more information, please visit http://go.microsoft.com/fwlink/?LinkID=393965
-   at Internal.Runtime.CompilerHelpers.RuntimeInteropData.GetDelegateMarshallingStub(RuntimeTypeHandle, Boolean) + 0x91
-   at System.Runtime.InteropServices.PInvokeMarshal.AllocateThunk(Delegate) + 0x7b
-   at System.Runtime.CompilerServices.ConditionalWeakTable`2.GetValueLocked(TKey, ConditionalWeakTable`2.CreateValueCallback) + 0x2f
-   at System.Runtime.CompilerServices.ConditionalWeakTable`2.GetValue(TKey, ConditionalWeakTable`2.CreateValueCallback) + 0x3d
-   at System.Runtime.InteropServices.PInvokeMarshal.GetFunctionPointerForDelegate(Delegate) + 0x83
-   at System.Globalization.CalendarData.GetCalendars(String, Boolean, CalendarId[]) + 0xf4
-   at System.Globalization.CultureData.get_CalendarIds() + 0x38
-   at System.Globalization.DateTimeFormatInfo.set_Calendar(Calendar) + 0x94
-   at System.Globalization.CultureInfo.get_DateTimeFormat() + 0x57
-   at Avalonia.Controls.Calendar..cctor() + 0x17
-   at System.Runtime.CompilerServices.ClassConstructorRunner.EnsureClassConstructorRun(StaticClassConstructionContext*) + 0xd8
-```
-
-Looks like issue:
-* https://github.com/dotnet/corert/issues/6060
-* https://github.com/dotnet/corert/pull/6067
-* Using version `<PackageReference Include="Microsoft.DotNet.ILCompiler" Version="1.0.0-alpha-26630-01" />`
-
-Fix: Using older version of CoreRT:
-
-```
-'Avalonia.Markup.Xaml.Converters.ParseTypeConverter<Avalonia.RelativeRect>' is missing metadata. For more information, please visit http://go.microsoft.com/fwlink/?LinkID=392859
-   at System.Reflection.Runtime.TypeInfos.RuntimeConstructedGenericTypeInfo.ConstructedGenericTypeTable.Factory(RuntimeConstructedGenericTypeInfo.UnificationKey) + 0x130
-   at System.Collections.Concurrent.ConcurrentUnifierWKeyed`2.GetOrAdd(K) + 0x8c
-   at System.Reflection.Runtime.TypeInfos.RuntimeConstructedGenericTypeInfo.GetRuntimeConstructedGenericTypeInfo(RuntimeTypeInfo, RuntimeTypeInfo[], RuntimeTypeHandle) + 0x48
-   at Avalonia.Markup.Xaml.AvaloniaTypeConverters.GetTypeConverter(Type) + 0x168
-   at Avalonia.Markup.Xaml.PortableXaml.AvaloniaTypeAttributeProvider.GetCustomAttributes(Type, Boolean) + 0x12b
-   at Portable.Xaml.TypeExtensionMethods.GetCustomAttribute[T](ICustomAttributeProvider, Boolean) + 0x47
-   at Portable.Xaml.XamlType.LookupTypeConverter() + 0x4a
-   at Portable.Xaml.XamlType.get_TypeConverter() + 0x20
-   at Portable.Xaml.XamlType.CanConvertFrom(XamlType) + 0x2f
-   at Portable.Xaml.XamlMember.LookupRequiresChildNode() + 0x64
-   at Portable.Xaml.XamlMember.get_RequiresChildNode() + 0x73
-   at Portable.Xaml.TypeExtensionMethods.CompareMembers(XamlMember, XamlMember) + 0xf9
-   at System.Collections.Generic.ArraySortHelper`1.InsertionSort(T[], Int32, Int32, Comparison`1) + 0x99
-   at System.Collections.Generic.ArraySortHelper`1.IntrospectiveSort(T[], Int32, Int32, Comparison`1) + 0x5c
-   at System.Collections.Generic.ArraySortHelper`1.Sort(T[], Int32, Int32, IComparer`1) + 0x74
 ```
