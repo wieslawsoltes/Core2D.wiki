@@ -20,16 +20,14 @@ Open `Core2D.sln` in selected IDE and run `Build` command.
 
 Open up a command-line prompt and execute the commands:
 ```
-dotnet tool install -g Cake.Tool --version 0.30.0
-dotnet cake build.cake -Target="Build"
+.\build.ps1
 ```
 
 #### Build on Linux/OSX using script
 
 Open up a terminal prompt and execute the commands:
 ```
-dotnet tool install -g Cake.Tool --version 0.30.0
-dotnet cake build.cake -Target="Build"
+./build.sh
 ```
 
 #### Build sample application
