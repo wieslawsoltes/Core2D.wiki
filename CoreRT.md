@@ -1,16 +1,42 @@
+* https://dotnet.microsoft.com/download/dotnet-core/3.0
 * https://github.com/dotnet/corert
 * https://dotnet.myget.org/feed/dotnet-core/package/nuget/Microsoft.DotNet.ILCompiler
 
 # Publish
 
+### Windows
 ```
-dotnet publish .\src\Core2D.UI.Avalonia\Core2D.UI.Avalonia.csproj -r win-x64 -c Release -f netcoreapp2.1 -p:CoreRT=True
+dotnet publish .\src\Core2D.UI.Avalonia\Core2D.UI.Avalonia.csproj -r win-x64 -c Release -f netcoreapp3.0 -p:CoreRT=True
+```
+
+### Linux
+```
+sudo apt-get install clang-3.9
+```
+```
+dotnet publish ./src/Core2D.UI.Avalonia/Core2D.UI.Avalonia.csproj -r linux-x64 -c Release -f netcoreapp3.0 -p:CoreRT=True
+```
+
+### macOS
+```
+dotnet publish ./src/Core2D.UI.Avalonia/Core2D.UI.Avalonia.csproj -r osx-x64 -c Release -f netcoreapp3.0 -p:CoreRT=True
 ```
 
 # Run
 
+### Windows
 ```
-.\src\Core2D.UI.Avalonia\bin\AnyCPU\Release\netcoreapp2.1\win-x64\native\Core2D.UI.Avalonia.exe
+.\src\Core2D.UI.Avalonia\bin\AnyCPU\Release\netcoreapp3.0\win-x64\native\Core2D.UI.Avalonia.exe
+```
+
+### Linux
+```
+./src/Core2D.UI.Avalonia/bin/AnyCPU/Release/netcoreapp3.0/linux-x64/native/Core2D.UI.Avalonia
+```
+
+### macOS
+```
+./src/Core2D.UI.Avalonia/bin/AnyCPU/Release/netcoreapp3.0/osx-x64/native/Core2D.UI.Avalonia
 ```
 
 # SkiaSharp
