@@ -43,7 +43,7 @@
 | Shortcut          | Description                                                                   |
 |-------------------|-------------------------------------------------------------------------------|
 | Delete            | Delete selected document, page, layer or shapes.                              |
-| Escape            | Cancel current action (deselect shapes, stop current tool, etc.)              |
+| Escape            | Cancel current action (deselect shapes, reset current tool, etc.)             |
 | Shift+-           | Bring selected shapes to the bottom of the stack.                             |
 | Shift++           | Bring selected shapes to the top of the stack.                                |
 | -                 | Bring selected shapes one step down within the stack.                         |
@@ -77,6 +77,7 @@
 | E                 | Set current tool to `Ellipse`.                                                |
 | T                 | Set current tool to `Text`.                                                   |
 | I                 | Set current tool to `Image`.                                                  |
+| Escape            | Reset current tool.                                                           |
 
 #### Options
 
