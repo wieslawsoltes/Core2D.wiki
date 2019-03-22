@@ -1,13 +1,41 @@
 # Core
 
-The core logic of the `Core2D` is contained in 3 main projects:
+The core logic of the `Core2D` is contained in there main projects:
 * [Model](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model) - The main abstract model.
 * [ViewModels](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ViewModels) - The default concrete view model.
 * [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) - The project editor.
 
+# Model
+
+* Containers
+  - [Project](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Containers/IProjectContainer.cs)
+  - [Document](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Containers/IDocumentContainer.cs)
+  - [Page](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Containers/IPageContainer.cs)
+  - [Layer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Containers/ILayerContainer.cs)
+  - [Shape](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs)
+* Shapes
+  - [Shape](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs)
+    - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IPointShape.cs)
+    - [Path](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IPathShape.cs)
+    - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ILineShape.cs)
+  - [Shape](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs)
+    - [Connectable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IConnectableShape.cs)
+      - [Group](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IGroupShape.cs)
+  - [Shape](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs)
+    - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IArcShape.cs)
+    - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IQuadraticBezierShape.cs)
+    - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ICubicBezierShape.cs)
+  - [Shape](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs)
+    - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ITextShape.cs)
+      - [Image](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IImageShape.cs)
+      - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IEllipseShape.cs)
+      - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IRectangleShape.cs)
+
 # Editor
 
-The most important part of `Core2D` is the [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) project and the [ProjectEditor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.Impl.cs) class. The editoed project changes are observed using [ProjectObserver](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectObserver.cs) class.
+The most important part of `Core2D` is the [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) project and the [ProjectEditor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.Impl.cs) class. 
+
+The edited project changes are observed using [ProjectObserver](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectObserver.cs) class.
 
 # Dependencies
 
