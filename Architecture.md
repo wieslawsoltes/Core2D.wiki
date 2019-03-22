@@ -18,18 +18,15 @@ The core logic of the `Core2D` is contained in three main projects:
     - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IPointShape.cs)
     - [Path](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IPathShape.cs)
     - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ILineShape.cs)
-  - [Shape](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs)
-    - [Connectable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IConnectableShape.cs)
-      - [Group](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IGroupShape.cs)
-  - [Shape](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs)
-    - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IArcShape.cs)
-    - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IQuadraticBezierShape.cs)
-    - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ICubicBezierShape.cs)
-  - [Shape](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs)
     - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ITextShape.cs)
       - [Image](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IImageShape.cs)
       - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IEllipseShape.cs)
       - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IRectangleShape.cs)
+    - [Connectable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IConnectableShape.cs)
+      - [Group](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IGroupShape.cs)
+    - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IArcShape.cs)
+    - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IQuadraticBezierShape.cs)
+    - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ICubicBezierShape.cs)
 
 # Editor
 
@@ -41,7 +38,7 @@ The edited project changes are observed using [ProjectObserver](https://github.c
 
 The other parts are composed by using [IoC](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ServiceProvider.Autofac), for example for [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Avalonia/Program.cs#L79-L85) and [WPF](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Wpf/App.xaml.cs#L28-L36). The editor and other parts of application use `IServiceProvider` interface to retrieve specific implementation during runtime. 
 
-The editor dependencies are defined as Autofac modules:
+The editor dependencies are defined as `Autofac` modules:
 * [Avalonia](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.UI.Avalonia/Modules)
 * [WPF](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.UI.Wpf/Modules)
 
@@ -58,3 +55,17 @@ There are several rendering back-ends implemented:
 * [Wpf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Wpf)
 
 The [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) interface is used to render shapes in `GUI` or for exported files like `.pdf` or `.png`.
+
+# Other
+
+* [FileSystem.DotNet](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileSystem.DotNet)- The .NET file system.
+* [FileWriter.Dxf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.Dxf)- The dxf file writer.
+* [FileWriter.Emf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.Emf)- The emf file writer.
+* [FileWriter.PdfSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.PdfSharp) - The PdfSharp file writer.
+* [FileWriter.SkiaSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.SkiaSharp) - The SkiaSharp file writer.
+* [Log.Trace](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Log.Trace) - The trace logger.
+* [ScriptRunner.Roslyn](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ScriptRunner.Roslyn) - The C# scripting.
+* [Serializer.Newtonsoft](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Serializer.Newtonsoft) - The json serializer.
+* [Serializer.Xaml](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Serializer.Xaml) - The xaml serializer.
+* [TextFieldReader.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.TextFieldReader.CsvHelper) - The csv file reader.
+* [TextFieldWriter.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.TextFieldWriter.CsvHelper) - The csv file writer.
