@@ -17,15 +17,15 @@ The main logic of the `Core2D` project is contained in three main projects:
 
 ### Data
 
-TODO
+`TODO`
 
 ### History
 
-TODO
+`TODO`
 
 ### Interfaces
 
-TODO
+`TODO`
 
 * [FileSystem.DotNet](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileSystem.DotNet)- The .NET file system.
 * [FileWriter.Dxf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.Dxf)- The dxf file writer.
@@ -41,7 +41,7 @@ TODO
 
 ### Path
 
-TODO
+`TODO`
 
 ### Renderer
 
@@ -75,17 +75,41 @@ There are several rendering back-ends implemented:
 
 ### Style
 
-TODO
+`TODO`
 
 # ViewModels
 
-TODO
+`TODO`
 
 # Editor
 
 The most important part of `Core2D` is the [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) project and the [ProjectEditor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.Impl.cs) class. 
 
-The edited project changes are observed using [ProjectObserver](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectObserver.cs) class.
+The edited project changes are observed using [ProjectObserver](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectObserver.cs) class, depending on detected changes project observer can for example invalidate renderer caches or request canvas redraw operation.
+
+### Bounds
+
+`TODO`
+
+### Designer
+
+`TODO`
+
+### History
+
+`TODO`
+
+### Input
+
+`TODO`
+
+### Recent
+
+`TODO`
+
+### Tools
+
+`TODO`
 
 # Dependencies
 
