@@ -1,19 +1,64 @@
-# Core
+# Introduction
 
-The core logic of the `Core2D` is contained in three main projects:
+The main logic of the `Core2D` project is contained in three main projects:
 * [Model](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model) - The main abstract model.
 * [ViewModels](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ViewModels) - The default concrete view model.
 * [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) - The project editor.
 
 # Model
 
-* Containers
+### Containers
+
   - [Project](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Containers/IProjectContainer.cs)
   - [Document](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Containers/IDocumentContainer.cs)
   - [Page](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Containers/IPageContainer.cs)
   - [Layer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Containers/ILayerContainer.cs)
   - [Shape](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs)
-* Shapes
+
+### Data
+
+TODO
+
+### History
+
+TODO
+
+### Interfaces
+
+TODO
+
+* [FileSystem.DotNet](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileSystem.DotNet)- The .NET file system.
+* [FileWriter.Dxf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.Dxf)- The dxf file writer.
+* [FileWriter.Emf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.Emf)- The emf file writer.
+* [FileWriter.PdfSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.PdfSharp) - The PdfSharp file writer.
+* [FileWriter.SkiaSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.SkiaSharp) - The SkiaSharp file writer.
+* [Log.Trace](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Log.Trace) - The trace logger.
+* [ScriptRunner.Roslyn](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ScriptRunner.Roslyn) - The C# scripting.
+* [Serializer.Newtonsoft](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Serializer.Newtonsoft) - The json serializer.
+* [Serializer.Xaml](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Serializer.Xaml) - The xaml serializer.
+* [TextFieldReader.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.TextFieldReader.CsvHelper) - The csv file reader.
+* [TextFieldWriter.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.TextFieldWriter.CsvHelper) - The csv file writer.
+
+### Path
+
+TODO
+
+### Renderer
+
+The rendering subsystem is abstracted using [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) interface. 
+
+The [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) interface is used to render shapes in `GUI` or for exported files like `.pdf` or `.png`.
+
+There are several rendering back-ends implemented:
+* [Avalonia](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Avalonia)
+* [Dxf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Dxf)
+* [PdfSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.PdfSharp)
+* [SkiaSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.SkiaSharp)
+* [WinForms](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.WinForms)
+* [Wpf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Wpf)
+
+### Shapes
+
   - [Shape](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs)
     - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IPointShape.cs)
     - [Path](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IPathShape.cs)
@@ -28,6 +73,9 @@ The core logic of the `Core2D` is contained in three main projects:
     - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IQuadraticBezierShape.cs)
     - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ICubicBezierShape.cs)
 
+### Style
+
+TODO
 
 # ViewModels
 
@@ -41,36 +89,8 @@ The edited project changes are observed using [ProjectObserver](https://github.c
 
 # Dependencies
 
-The other parts are composed by using [IoC](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ServiceProvider.Autofac), for example for [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Avalonia/Program.cs#L79-L85) and [WPF](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Wpf/App.xaml.cs#L28-L36). The editor and other parts of application use `IServiceProvider` interface to retrieve specific implementation during runtime. 
+The dependencies are composed by using [IoC](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ServiceProvider.Autofac) (e.g. [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Avalonia/Program.cs#L79-L85) and [WPF](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Wpf/App.xaml.cs#L28-L36)). The editor and other parts of application use `IServiceProvider` interface to retrieve specific implementation during runtime. 
 
 The editor dependencies are defined as `Autofac` modules:
 * [Avalonia](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.UI.Avalonia/Modules)
 * [WPF](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.UI.Wpf/Modules)
-
-# Rendering
-
-The rendering sub-system is abstracted using [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) interface. 
-
-There are several rendering back-ends implemented:
-* [Avalonia](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Avalonia)
-* [Dxf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Dxf)
-* [PdfSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.PdfSharp)
-* [SkiaSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.SkiaSharp)
-* [WinForms](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.WinForms)
-* [Wpf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Wpf)
-
-The [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) interface is used to render shapes in `GUI` or for exported files like `.pdf` or `.png`.
-
-# Other
-
-* [FileSystem.DotNet](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileSystem.DotNet)- The .NET file system.
-* [FileWriter.Dxf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.Dxf)- The dxf file writer.
-* [FileWriter.Emf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.Emf)- The emf file writer.
-* [FileWriter.PdfSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.PdfSharp) - The PdfSharp file writer.
-* [FileWriter.SkiaSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.SkiaSharp) - The SkiaSharp file writer.
-* [Log.Trace](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Log.Trace) - The trace logger.
-* [ScriptRunner.Roslyn](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ScriptRunner.Roslyn) - The C# scripting.
-* [Serializer.Newtonsoft](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Serializer.Newtonsoft) - The json serializer.
-* [Serializer.Xaml](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Serializer.Xaml) - The xaml serializer.
-* [TextFieldReader.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.TextFieldReader.CsvHelper) - The csv file reader.
-* [TextFieldWriter.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.TextFieldWriter.CsvHelper) - The csv file writer.
