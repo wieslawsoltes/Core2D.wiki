@@ -1,6 +1,6 @@
 # Core
 
-The core logic of the `Core2D` is contained in there main projects:
+The core logic of the `Core2D` is contained in three main projects:
 * [Model](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model) - The main abstract model.
 * [ViewModels](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ViewModels) - The default concrete view model.
 * [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) - The project editor.
