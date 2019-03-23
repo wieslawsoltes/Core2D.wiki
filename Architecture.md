@@ -53,11 +53,9 @@ The [Layer Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Co
 - [Shape Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IShapeFactory.cs)
 - [Text Clipboard](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/ITextClipboard.cs)
 - [Text Field Reader](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/ITextFieldReader.cs)
-  - [TextFieldReader.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.TextFieldReader.CsvHelper) 
-- The csv file reader.
+  - [TextFieldReader.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.TextFieldReader.CsvHelper) - The csv file reader.
 - [Text Field Writer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/ITextFieldWriter.cs)
-  - [TextFieldWriter.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.TextFieldWriter.CsvHelper) 
-- The csv file writer.
+  - [TextFieldWriter.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.TextFieldWriter.CsvHelper) - The csv file writer.
 - [Xaml Serializer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IXamlSerializer.cs)
   - [Serializer.Xaml](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Serializer.Xaml) - The xaml serializer.
 
