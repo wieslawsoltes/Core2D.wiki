@@ -151,7 +151,21 @@ The edited project changes are observed using [ProjectObserver](https://github.c
 
 ### Bounds
 
-`TODO`
+The bounds and hit-testing support for editor. Used to calculate shape bounds and for shape hit testing.
+
+- [HitTest](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/HitTest.cs) - The hit-test manager.
+- [HitTestBase](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/HitTestBase.cs) - The hit-test base class.
+  - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestArc.cs)
+  - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestCubicBezier.cs)
+  - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestEllipse.cs)
+  - [Group](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestGroup.cs)
+  - [Image](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestImage.cs)
+  - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestLine.cs)
+  - [Path](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestPath.cs)
+  - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestPoint.cs)
+  - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestQuadraticBezier.cs)
+  - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestRectangle.cs)
+  - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestText.cs)
 
 ### Designer
 
