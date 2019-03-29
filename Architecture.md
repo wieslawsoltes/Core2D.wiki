@@ -145,9 +145,28 @@ The default concrete [view models](https://github.com/wieslawsoltes/Core2D/tree/
 
 # Editor
 
-The most important part of `Core2D` is the [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) project and the [ProjectEditor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.Impl.cs) class. 
+The core part of `Core2D` editor is the [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) project.
 
-The edited project changes are observed using [ProjectObserver](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectObserver.cs) class, depending on detected changes project observer can for example invalidate renderer caches or request canvas redraw operation.
+The project editor implements several interface and is splitted into multiple partial classes.
+- [Model](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.Model.cs)
+- [Input Target](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.IInputTarget.cs)
+- [Implementation](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.Impl.cs)
+
+There are several [project extension methods](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectExtensions.cs) used by editor for common tasks.
+
+The changes when editing projects are observed using [project observer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectObserver.cs). depending on detected changes project observer can for example invalidate renderer caches or request canvas redraw operation.
+
+To enable editor support in your application you have to implement the following interfaces.
+- [EditorCanvasPlatform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IEditorCanvasPlatform.cs)
+- [EditorLayoutPlatform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IEditorLayoutPlatform.cs
+- [ProjectEditorPlatform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IProjectEditorPlatform.cs
+
+The editor supports C# scripting by using [Rolsyn C# scripting](https://github.com/dotnet/roslyn/wiki/Scripting-API-Samples). The script exposes the [Editor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ScriptBase.cs#L14) object property. The C# script samples are available [here](https://github.com/wieslawsoltes/Core2D/tree/master/scripts).
+
+The editor provides access to three default factories which also available from C# scripts (exposed via editor properties `Editor.Factory`, `Editor.ContainerFactory` and `Editor.ShapeFactory`).
+- [Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.ViewModels/Factory.cs)
+- [Container Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ContainerFactory.cs)
+- [Shape Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ShapeFactory.cs)
 
 ### Bounds
 
