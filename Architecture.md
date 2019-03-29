@@ -1,11 +1,18 @@
 # Introduction
 
 The main logic of the `Core2D` project is contained in three main projects:
-* [Model](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model) - The main abstract model.
-* [ViewModels](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ViewModels) - The default concrete view model.
-* [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) - The project editor.
+- [Model](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model) - The main abstract model.
+- [ViewModels](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ViewModels) - The default concrete view model.
+- [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) - The project editor.
 
 # Model
+
+- [Observable Object](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/IObservableObject.cs)
+- [Connectable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/IConnectable.cs)
+- [Copyable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/ICopyable.cs)
+- [Drawable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/IDrawable.cs)
+- [Selectable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/ISelectable.cs)
+- [Selection](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/ISelection.cs)
 
 ### Containers
 
@@ -20,21 +27,17 @@ The [Layer Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Co
 ### Data
 
 - [Bindable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IBindable.cs)
-- [Column](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IColumn.cs)
-- [Context](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IContext.cs)
 - [Data Flow](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IDataFlow.cs)
-- [Database](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IDatabase.cs)
+- [Context](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IContext.cs)
 - [Property](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IProperty.cs)
+- [Database](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IDatabase.cs)
+- [Column](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IColumn.cs)
 - [Record](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IRecord.cs)
 - [Value](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IValue.cs)
-
-`TODO`
 
 ### History
 
 - [History](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/History/IHistory.cs)
-
-`TODO`
 
 ### Interfaces
 
@@ -42,6 +45,11 @@ The [Layer Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Co
 - [Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IFactory.cs)
 - [File System](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IFileSystem.cs)
   - [FileSystem.DotNet](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileSystem.DotNet)- The .NET file system.
+- [File Writer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IFileWriter.cs)
+  - [FileWriter.Dxf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.Dxf)- The dxf file writer.
+  - [FileWriter.Emf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.Emf)- The emf file writer.
+  - [FileWriter.PdfSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.PdfSharp) - The PdfSharp file writer.
+  - [FileWriter.SkiaSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.SkiaSharp) - The SkiaSharp file writer.
 - [Image Importer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IImageImporter.cs)
 - [Json Serializer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IJsonSerializer.cs)
   - [Serializer.Newtonsoft](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Serializer.Newtonsoft) - The json serializer.
@@ -58,13 +66,6 @@ The [Layer Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Co
   - [TextFieldWriter.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.TextFieldWriter.CsvHelper) - The csv file writer.
 - [Xaml Serializer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IXamlSerializer.cs)
   - [Serializer.Xaml](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Serializer.Xaml) - The xaml serializer.
-
-`TODO`
-
-- [FileWriter.Dxf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.Dxf)- The dxf file writer.
-- [FileWriter.Emf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.Emf)- The emf file writer.
-- [FileWriter.PdfSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.PdfSharp) - The PdfSharp file writer.
-- [FileWriter.SkiaSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.SkiaSharp) - The SkiaSharp file writer.
 
 ### Renderer
 
