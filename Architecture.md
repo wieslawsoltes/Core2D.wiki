@@ -213,6 +213,12 @@ The editor tools used to draw, select and edit shapes.
     - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolRectangle.cs)
     - [Selection](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolSelection.cs)
     - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolText.cs)
+  - [Path Tool Base](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/PathToolBase.cs)
+    - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolArc.cs)
+    - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolCubicBezier.cs)
+    - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolLine.cs)
+    - [Move](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolMove.cs)
+    - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolQuadraticBezier.cs)
 
 # Dependencies
 
