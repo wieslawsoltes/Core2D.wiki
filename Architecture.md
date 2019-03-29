@@ -140,6 +140,9 @@ The style is used by `Renderer` to draw shapes and text. Each shape can have its
 
 The default concrete [view models](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ViewModels) used by `Core2D`.
 
+- [ObservableObject](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.ViewModels/ObservableObject.cs) - The observable object base class.
+- [Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.ViewModels/Factory.cs) - The default view model factory.
+
 # Editor
 
 The most important part of `Core2D` is the [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) project and the [ProjectEditor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.Impl.cs) class. 
