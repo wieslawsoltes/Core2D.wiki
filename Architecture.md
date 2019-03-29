@@ -190,7 +190,10 @@ The editor input system responsible for handling pointer and keyboard events.
 
 ### Recent
 
-`TODO`
+The recent files data model.
+
+- [Recent File](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Recent/RecentFile.cs)
+- [Recents](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Recent/Recents.cs)
 
 ### Tools
 
