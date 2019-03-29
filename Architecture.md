@@ -81,7 +81,7 @@ The [Layer Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Co
 
 The rendering subsystem is abstracted using [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) interface. 
 
-The [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) interface is used to render shapes in `GUI` or for exported files like `.pdf` or `.png`.
+The [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) interface is used to render shapes in `GUI` or for exported files like `pdf`, `png` and many more.
 
 There are several rendering back-ends implemented:
 * [Avalonia](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Avalonia)
@@ -138,7 +138,7 @@ The style is used by `Renderer` to draw shapes and text. Each shape can have its
 
 # ViewModels
 
-`TODO`
+The default concrete [view models](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ViewModels) used by `Core2D`.
 
 # Editor
 
