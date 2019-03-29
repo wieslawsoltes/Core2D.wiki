@@ -169,11 +169,15 @@ The bounds and hit-testing support for editor. Used to calculate shape bounds an
 
 ### Designer
 
-`TODO`
+The design time `DataContext` support for `xaml` previevers.
+
+- [DesignerContext](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Designer/DesignerContext.cs)
 
 ### History
 
-`TODO`
+The  default project editor undo/redo history manager.
+
+[StackHistory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/History/StackHistory.cs) - Undo/redo stack based action history.
 
 ### Input
 
