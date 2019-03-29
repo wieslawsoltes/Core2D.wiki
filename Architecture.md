@@ -48,8 +48,18 @@ The [Layer Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Co
 - [File Writer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IFileWriter.cs)
   - [FileWriter.Dxf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.Dxf)- The dxf file writer.
   - [FileWriter.Emf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.Emf)- The emf file writer.
-  - [FileWriter.PdfSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.PdfSharp) - The PdfSharp file writer.
-  - [FileWriter.SkiaSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.SkiaSharp) - The SkiaSharp file writer.
+  - [FileWriter.PdfSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.PdfSharp) - The pdf file writer.
+  - [FileWriter.SkiaSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.SkiaSharp) - The SkiaSharp file writers.
+    - [BmpSkiaSharpWriter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.FileWriter.SkiaSharp/BmpSkiaSharpWriter.cs) - The bmp file writer.
+    - [GifSkiaSharpWriter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.FileWriter.SkiaSharp/GifSkiaSharpWriter.cs) - The gif file writer.
+    - [IcoSkiaSharpWriter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.FileWriter.SkiaSharp/IcoSkiaSharpWriter.cs) - The ico file writer.
+    - [JpegSkiaSharpWriter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.FileWriter.SkiaSharp/JpegSkiaSharpWriter.cs) - The jpeg file writer.
+    - [KtxSkiaSharpWriter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.FileWriter.SkiaSharp/KtxSkiaSharpWriter.cs) - The ktx file writer.
+    - [PdfSkiaSharpWriter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.FileWriter.SkiaSharp/PdfSkiaSharpWriter.cs) - The pdf file writer.
+    - [PngSkiaSharpWriter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.FileWriter.SkiaSharp/PngSkiaSharpWriter.cs) - The png file writer.
+    - [SvgSkiaSharpWriter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.FileWriter.SkiaSharp/SvgSkiaSharpWriter.cs) - The svg file writer.
+    - [WbmpSkiaSharpWriter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.FileWriter.SkiaSharp/WbmpSkiaSharpWriter.cs) - The wbmp file writer.
+    - [WebpSkiaSharpWriter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.FileWriter.SkiaSharp/WebpSkiaSharpWriter.cs) - The webp file writer.
 - [Image Importer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IImageImporter.cs)
 - [Json Serializer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IJsonSerializer.cs)
   - [Serializer.Newtonsoft](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Serializer.Newtonsoft) - The json serializer.
