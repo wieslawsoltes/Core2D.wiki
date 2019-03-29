@@ -66,10 +66,6 @@ The [Layer Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Co
 - [FileWriter.PdfSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.PdfSharp) - The PdfSharp file writer.
 - [FileWriter.SkiaSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.FileWriter.SkiaSharp) - The SkiaSharp file writer.
 
-### Path
-
-`TODO`
-
 ### Renderer
 
 The rendering subsystem is abstracted using [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) interface. 
@@ -86,19 +82,35 @@ There are several rendering back-ends implemented:
 
 ### Shapes
 
-  - [Shape](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs)
-    - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IPointShape.cs)
-    - [Path](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IPathShape.cs)
-    - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ILineShape.cs)
-    - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ITextShape.cs)
-      - [Image](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IImageShape.cs)
-      - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IEllipseShape.cs)
-      - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IRectangleShape.cs)
-    - [Connectable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IConnectableShape.cs)
-      - [Group](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IGroupShape.cs)
-    - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IArcShape.cs)
-    - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IQuadraticBezierShape.cs)
-    - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ICubicBezierShape.cs)
+- [Shape](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs)
+  - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IPointShape.cs)
+  - [Path](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IPathShape.cs)
+  - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ILineShape.cs)
+  - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ITextShape.cs)
+    - [Image](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IImageShape.cs)
+    - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IEllipseShape.cs)
+    - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IRectangleShape.cs)
+  - [Connectable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IConnectableShape.cs)
+    - [Group](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IGroupShape.cs)
+  - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IArcShape.cs)
+  - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IQuadraticBezierShape.cs)
+  - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ICubicBezierShape.cs)
+
+### Path
+
+- [Path Segment](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/IPathSegment.cs)
+  - [Arc Segment](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/Segments/IArcSegment.cs)
+  - [Cubic Bezier Segment](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/Segments/ICubicBezierSegment.cs)
+  - [Line Segment](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/Segments/ILineSegment.cs)
+  - [Quadratic Bezier Segment](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/Segments/IQuadraticBezierSegment.cs)
+  - [Path Poly Segment](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/IPathPolySegment.cs)
+    - [Poly Cubic Bezier Segment](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/Segments/IPolyCubicBezierSegment.cs)
+    - [Poly Line Segment](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/Segments/IPolyLineSegment.cs)
+    - [Poly Quadratic Bezier Segment](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/Segments/IPolyQuadraticBezierSegment.cs)
+
+- [Path Figure](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/IPathFigure.cs)
+- [Path Geometry](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/IPathGeometry.cs)
+- [Geometry Context](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/IGeometryContext.cs)
 
 ### Style
 
