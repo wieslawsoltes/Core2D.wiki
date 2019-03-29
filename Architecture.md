@@ -114,7 +114,16 @@ There are several rendering back-ends implemented:
 
 ### Style
 
-`TODO`
+The style is used by `Renderer` to draw shapes and text. Each shape can have its own style or multiple shapes can share same style as reference. The styles are generally cached by renderer whenever possible and invalidated by project observer.
+
+- [Color](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Style/IColor.cs)
+  - [Argb Color](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Style/IArgbColor.cs)
+- [Base Style](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Style/IBaseStyle.cs)
+  - [Shape Style](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Style/IShapeStyle.cs)
+  - [Arrow Style](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Style/IArrowStyle.cs)
+- [Line Style](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Style/ILineStyle.cs)
+- [Text Style](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Style/ITextStyle.cs)
+- [Font Style](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Style/IFontStyle.cs)
 
 # ViewModels
 
