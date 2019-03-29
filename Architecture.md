@@ -158,8 +158,8 @@ The changes when editing projects are observed using [project observer](https://
 
 To enable editor support in your application you have to implement the following interfaces.
 - [EditorCanvasPlatform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IEditorCanvasPlatform.cs)
-- [EditorLayoutPlatform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IEditorLayoutPlatform.cs
-- [ProjectEditorPlatform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IProjectEditorPlatform.cs
+- [EditorLayoutPlatform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IEditorLayoutPlatform.cs)
+- [ProjectEditorPlatform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IProjectEditorPlatform.cs)
 
 The editor supports C# scripting by using [Rolsyn C# scripting](https://github.com/dotnet/roslyn/wiki/Scripting-API-Samples). The script exposes the [Editor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ScriptBase.cs#L14) object property. The C# script samples are available [here](https://github.com/wieslawsoltes/Core2D/tree/master/scripts).
 
