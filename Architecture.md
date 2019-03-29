@@ -197,7 +197,22 @@ The recent files data model.
 
 ### Tools
 
-`TODO`
+The editor tools used to draw, select and edit shapes.
+
+- [Tool](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tool.cs)
+  - [Tool Base](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ToolBase.cs)
+    - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolArc.cs)
+    - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolCubicBezier.cs)
+    - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolEllipse.cs)
+    - [Image](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolImage.cs)
+    - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolLine.cs)
+    - [None](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolNone.cs)
+    - [Path](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolPath.cs)
+    - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolPoint.cs)
+    - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolQuadraticBezier.cs)
+    - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolRectangle.cs)
+    - [Selection](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolSelection.cs)
+    - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolText.cs)
 
 # Dependencies
 
