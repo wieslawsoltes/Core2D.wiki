@@ -220,6 +220,10 @@ The editor tools used to draw, select and edit shapes.
     - [Move](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolMove.cs)
     - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolQuadraticBezier.cs)
 
+The tool settings are available separately for each [tool](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor/Tools/Settings) and [path tool](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor/Tools/Path/Settings).
+
+For each tool there is custom [selection](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor/Tools/Selection) implementation.
+
 # Dependencies
 
 The dependencies are composed by using [IoC](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ServiceProvider.Autofac) (e.g. [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Avalonia/Program.cs#L79-L85) and [WPF](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Wpf/App.xaml.cs#L28-L36)). The editor and other parts of application use `IServiceProvider` interface to retrieve specific implementation during runtime. 
