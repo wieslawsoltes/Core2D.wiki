@@ -177,11 +177,16 @@ The design time `DataContext` support for `xaml` previevers.
 
 The  default project editor undo/redo history manager.
 
-[StackHistory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/History/StackHistory.cs) - Undo/redo stack based action history.
+- [StackHistory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/History/StackHistory.cs) - Undo/redo stack based action history.
 
 ### Input
 
-`TODO`
+The editor input system responsible for handling pointer and keyboard events.
+
+- [Input Source](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Input/IInputSource.cs)
+  - [Input Source](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Input/InputSource.cs)
+- [Input Target](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Input/IInputTarget.cs)
+- [Input Processor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Input/InputProcessor.cs)
 
 ### Recent
 
