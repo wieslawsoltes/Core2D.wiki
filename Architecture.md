@@ -1,19 +1,22 @@
-# Introduction
+# 1. Introduction
 
-The main logic of the `Core2D` project is contained in three main projects:
-- [Base](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model) - The common base classes.
-- [Model](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model) - The main object model.
-- [Model Extensions](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model.Extensions) - The main model extensions and helpers.
-- [ViewModels](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ViewModels) - The default concrete view model.
-- [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) - The project editor.
+The main `Core2D` logic is implemented in the following projects:
 
-# Base
+1. [Base](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model) - The common base classes.
+2. [Model](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model) - The main object model.
+3. [Model Extensions](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model.Extensions) - The main model extensions and helpers.
+4. [ViewModels](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ViewModels) - The default concrete view model.
+5. [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) - The project editor.
+
+# 2. Implementation
+
+## 2.1. Base
 
 - [Observable Object](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Base/IObservableObject.cs)
 - [Default Observable Object](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.ViewModels/ObservableObject.cs) - The observable object base class.
 - [Copyable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Base/ICopyable.cs)
 
-# Model
+## 2.2. Model
 
 - [Connectable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/IConnectable.cs)
 - [Drawable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/IDrawable.cs)
@@ -157,13 +160,17 @@ The style is used by `Renderer` to draw shapes and text. Each shape can have its
 - [Text Style](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Style/ITextStyle.cs)
 - [Font Style](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Style/IFontStyle.cs)
 
-# ViewModels
+## 2.3. Model Extensions
+
+The [model extensions](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model.Extensions) object model extensions methods and helper classes.
+
+## 2.4. ViewModels
 
 The default concrete [view models](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ViewModels) used by `Core2D`.
 
 - [Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.ViewModels/Factory.cs) - The default view model factory.
 
-# Editor
+## 2.5. Editor
 
 The core part of `Core2D` editor is the [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) project.
 
@@ -263,7 +270,7 @@ The tool settings are available separately for each [tool](https://github.com/wi
 
 For each tool there is custom [selection](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor/Tools/Selection) implementation.
 
-# Dependencies
+# 3. Dependencies
 
 The dependencies are composed by using [IoC](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ServiceProvider.Autofac) (e.g. [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Avalonia/Program.cs#L79-L85) and [WPF](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Wpf/App.xaml.cs#L28-L36)). The editor and other parts of application use `IServiceProvider` interface to retrieve specific implementation during runtime. 
 
