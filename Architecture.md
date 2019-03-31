@@ -23,7 +23,7 @@ The main `Core2D` logic is implemented in the following projects:
 - [Selectable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/ISelectable.cs)
 - [Selection](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/ISelection.cs)
 
-### Containers
+### 2.2.1. Containers
 
 - [Base Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Containers/IBaseContainer.cs)
   - [Project Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Containers/IProjectContainer.cs)
@@ -33,7 +33,7 @@ The main `Core2D` logic is implemented in the following projects:
 
 The [Layer Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Containers/ILayerContainer.cs) contains rendered [shapes](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs).
 
-### Data
+### 2.2.2. Data
 
 - [Bindable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IBindable.cs)
 - [Data Flow](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IDataFlow.cs)
@@ -44,11 +44,11 @@ The [Layer Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Co
 - [Record](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IRecord.cs)
 - [Value](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Data/IValue.cs)
 
-### History
+### 2.2.3. History
 
 - [History](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/History/IHistory.cs)
 
-### Interfaces
+### 2.2.4. Interfaces
 
 - [Container Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IContainerFactory.cs)
 - [Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IFactory.cs)
@@ -86,7 +86,7 @@ The [Layer Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Co
 - [Xaml Serializer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Interfaces/IXamlSerializer.cs)
   - [Serializer.Xaml](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Serializer.Xaml) - The xaml serializer.
 
-### Renderer
+### 2.2.5. Renderer
 
 The rendering subsystem is abstracted using [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) interface. 
 
@@ -115,7 +115,7 @@ The rendering subsystem is using several interface to control rendering state li
 - [Shape Renderer State](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRendererState.cs)
 - [Shape State](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeState.cs)
 
-### Shapes
+### 2.2.6. Shapes
 
 - [Shape](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IBaseShape.cs)
   - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IPointShape.cs)
@@ -131,7 +131,7 @@ The rendering subsystem is using several interface to control rendering state li
   - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/IQuadraticBezierShape.cs)
   - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Shapes/ICubicBezierShape.cs)
 
-### Path
+### 2.2.7. Path
 
 - [Path Segment](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/IPathSegment.cs)
   - [Arc Segment](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/Segments/IArcSegment.cs)
@@ -147,7 +147,7 @@ The rendering subsystem is using several interface to control rendering state li
 - [Path Geometry](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/IPathGeometry.cs)
 - [Geometry Context](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Path/IGeometryContext.cs)
 
-### Style
+### 2.2.8. Style
 
 The style is used by `Renderer` to draw shapes and text. Each shape can have its own style or multiple shapes can share same style as reference. The styles are generally cached by renderer whenever possible and invalidated by project observer.
 
@@ -174,28 +174,40 @@ The default concrete [view models](https://github.com/wieslawsoltes/Core2D/tree/
 
 The core part of `Core2D` editor is the [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) project.
 
+### 2.5.1. Project Editor
+
 The project editor implements several interface and is splitted into multiple partial classes.
 - [Model](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.Model.cs)
 - [Input Target](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.IInputTarget.cs)
 - [Implementation](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.Impl.cs)
 
+### 2.5.2. Project Extensions
+
 There are several [project extension methods](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectExtensions.cs) used by editor for common tasks.
 
+### 2.5.3. Project Observer
+
 The changes when editing projects are observed using [project observer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectObserver.cs). depending on detected changes project observer can for example invalidate renderer caches or request canvas redraw operation.
+
+### 2.5.4. Editor Interfaces
 
 To enable editor support in your application you have to implement the following interfaces.
 - [Editor Canvas Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IEditorCanvasPlatform.cs)
 - [Editor Layout Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IEditorLayoutPlatform.cs)
 - [Project Editor Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IProjectEditorPlatform.cs)
 
+### 2.5.5. Scripting
+
 The editor supports C# scripting by using [Rolsyn C# scripting](https://github.com/dotnet/roslyn/wiki/Scripting-API-Samples). The script exposes the [Editor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ScriptBase.cs#L14) object property. The C# script samples are available [here](https://github.com/wieslawsoltes/Core2D/tree/master/scripts).
+
+### 2.5.6. Factories
 
 The editor provides access to three default factories which also available from C# scripts (exposed via editor properties `Editor.Factory`, `Editor.ContainerFactory` and `Editor.ShapeFactory`).
 - [Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.ViewModels/Factory.cs)
 - [Container Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ContainerFactory.cs)
 - [Shape Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ShapeFactory.cs)
 
-### Bounds
+### 2.5.7. Bounds
 
 The bounds and hit-testing support for editor. Used to calculate shape bounds and for shape hit testing.
 
@@ -213,19 +225,19 @@ The bounds and hit-testing support for editor. Used to calculate shape bounds an
   - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestRectangle.cs)
   - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestText.cs)
 
-### Designer
+### 2.5.8. Designer
 
 The design time `DataContext` support for `xaml` previevers.
 
 - [DesignerContext](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Designer/DesignerContext.cs)
 
-### History
+### 2.5.9. History
 
 The  default project editor undo/redo history manager.
 
 - [StackHistory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/History/StackHistory.cs) - Undo/redo stack based action history.
 
-### Input
+### 2.5.10. Input
 
 The editor input system responsible for handling pointer and keyboard events.
 
@@ -234,14 +246,14 @@ The editor input system responsible for handling pointer and keyboard events.
 - [Input Target](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Input/IInputTarget.cs)
 - [Input Processor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Input/InputProcessor.cs)
 
-### Recent
+### 2.5.11. Recent
 
 The recent files data model.
 
 - [Recent File](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Recent/RecentFile.cs)
 - [Recents](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Recent/Recents.cs)
 
-### Tools
+### 2.5.12. Tools
 
 The editor tools used to draw, select and edit shapes.
 
@@ -272,8 +284,12 @@ For each tool there is custom [selection](https://github.com/wieslawsoltes/Core2
 
 # 3. Dependencies
 
-The dependencies are composed by using [IoC](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ServiceProvider.Autofac) (e.g. [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Avalonia/Program.cs#L79-L85) and [WPF](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Wpf/App.xaml.cs#L28-L36)). The editor and other parts of application use `IServiceProvider` interface to retrieve specific implementation during runtime. 
+The `Core2D` dependencies are composed using [IoC container](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ServiceProvider.Autofac) (e.g. [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Avalonia/Program.cs#L79-L85) and [WPF](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Wpf/App.xaml.cs#L28-L36)). The editor and other parts of application use `IServiceProvider` interface to retrieve specific implementation during runtime. The dependencies are specified as `Autofac` modules.
 
-The editor dependencies are defined as `Autofac` modules:
+## 3.1. Avalonia
+
 * [Avalonia](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.UI.Avalonia/Modules)
+
+## 3.2. WPF
+
 * [WPF](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.UI.Wpf/Modules)
