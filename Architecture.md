@@ -201,8 +201,8 @@ The editor supports C# scripting by using [Rolsyn C# scripting](https://github.c
 
 The editor provides access to three default factories which also available from C# scripts (exposed via editor properties `Editor.Factory`, `Editor.ContainerFactory` and `Editor.ShapeFactory`).
 - [Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.ViewModels/Factory.cs)
-- [Container Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ContainerFactory.cs)
-- [Shape Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ShapeFactory.cs)
+- [Container Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Factories/ContainerFactory.cs)
+- [Shape Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Factories/ShapeFactory.cs)
 
 ### 2.5.7. Bounds
 
