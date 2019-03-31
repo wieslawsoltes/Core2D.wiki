@@ -1,15 +1,21 @@
 # Introduction
 
 The main logic of the `Core2D` project is contained in three main projects:
-- [Model](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model) - The main abstract model.
+- [Base](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model) - The common base classes.
+- [Model](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model) - The main object model.
+- [Model Extensions](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Model.Extensions) - The main model extensions and helpers.
 - [ViewModels](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ViewModels) - The default concrete view model.
 - [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) - The project editor.
 
+# Base
+
+- [Observable Object](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Base/IObservableObject.cs)
+- [Default Observable Object](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.ViewModels/ObservableObject.cs) - The observable object base class.
+- [Copyable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Base/ICopyable.cs)
+
 # Model
 
-- [Observable Object](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/IObservableObject.cs)
 - [Connectable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/IConnectable.cs)
-- [Copyable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/ICopyable.cs)
 - [Drawable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/IDrawable.cs)
 - [Selectable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/ISelectable.cs)
 - [Selection](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/ISelection.cs)
@@ -81,15 +87,30 @@ The [Layer Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Co
 
 The rendering subsystem is abstracted using [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) interface. 
 
-The [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) interface is used to render shapes in `GUI` or for exported files like `pdf`, `png` and many more.
+The [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) interface is used to render shapes in `GUI` or for exported files like `pdf`, `png` and many more. There are several rendering back-ends already implemented.
 
-There are several rendering back-ends implemented:
-* [Avalonia](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Avalonia)
-* [Dxf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Dxf)
-* [PdfSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.PdfSharp)
-* [SkiaSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.SkiaSharp)
-* [WinForms](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.WinForms)
-* [Wpf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Wpf)
+- [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRenderer.cs) 
+  - [Avalonia](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Avalonia)
+  - [Dxf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Dxf)
+  - [PdfSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.PdfSharp)
+  - [SkiaSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.SkiaSharp)
+  - [WinForms](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.WinForms)
+  - [Wpf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Renderer.Wpf)
+
+When rendering shapes can be presented differently depending on current context by using [IContainerPresenter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IContainerPresenter.cs). There are few built-in presenters used by editor and exporters.
+
+- [Container Presenter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IContainerPresenter.cs)
+  - [Editor Presenter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/Presenters/EditorPresenter.cs)
+  - [Export Presenter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/Presenters/ExportPresenter.cs)
+  - [Template Presenter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/Presenters/TemplatePresenter.cs)
+
+The rendering subsystem is using several interface to control rendering state like data caching and state management.
+
+- [Cache](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/ICache.cs)
+- [ImageCache](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IImageCache.cs)
+- [Matrix Object](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IMatrixObject.cs)
+- [Shape Renderer State](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeRendererState.cs)
+- [Shape State](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Model/Renderer/IShapeState.cs)
 
 ### Shapes
 
@@ -140,7 +161,6 @@ The style is used by `Renderer` to draw shapes and text. Each shape can have its
 
 The default concrete [view models](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ViewModels) used by `Core2D`.
 
-- [ObservableObject](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.ViewModels/ObservableObject.cs) - The observable object base class.
 - [Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.ViewModels/Factory.cs) - The default view model factory.
 
 # Editor
@@ -157,9 +177,9 @@ There are several [project extension methods](https://github.com/wieslawsoltes/C
 The changes when editing projects are observed using [project observer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectObserver.cs). depending on detected changes project observer can for example invalidate renderer caches or request canvas redraw operation.
 
 To enable editor support in your application you have to implement the following interfaces.
-- [EditorCanvasPlatform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IEditorCanvasPlatform.cs)
-- [EditorLayoutPlatform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IEditorLayoutPlatform.cs)
-- [ProjectEditorPlatform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IProjectEditorPlatform.cs)
+- [Editor Canvas Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IEditorCanvasPlatform.cs)
+- [Editor Layout Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IEditorLayoutPlatform.cs)
+- [Project Editor Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IProjectEditorPlatform.cs)
 
 The editor supports C# scripting by using [Rolsyn C# scripting](https://github.com/dotnet/roslyn/wiki/Scripting-API-Samples). The script exposes the [Editor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ScriptBase.cs#L14) object property. The C# script samples are available [here](https://github.com/wieslawsoltes/Core2D/tree/master/scripts).
 
