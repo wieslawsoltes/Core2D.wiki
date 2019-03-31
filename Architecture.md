@@ -176,10 +176,7 @@ The core part of `Core2D` editor is the [Editor](https://github.com/wieslawsolte
 
 ### 2.5.1. Project Editor
 
-The project editor implements several interface and is splitted into multiple partial classes.
-- [Model](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.Model.cs)
-- [Input Target](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.IInputTarget.cs)
-- [Implementation](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.Impl.cs)
+The editing functionality is provided by [ProjectEditor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.cs) class, the input is handled in [ProjectInputTarget](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectInputTarget.cs) and changes are tracked by [ProjectObserver]https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectObserver.cs) class.
 
 ### 2.5.2. Project Extensions
 
