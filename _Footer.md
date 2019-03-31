@@ -1,0 +1,1 @@
+Core2D is licensed under the [MIT license](LICENSE.TXT).
