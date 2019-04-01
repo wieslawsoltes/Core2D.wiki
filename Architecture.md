@@ -255,7 +255,7 @@ The recent files data model.
 The editor tools used to draw, select and edit shapes.
 
 - [Tool](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tool.cs)
-  - [Tool Base](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ToolBase.cs)
+  - [Editor Tool Base](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/EditorToolBase.cs)
     - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolArc.cs)
     - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolCubicBezier.cs)
     - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolEllipse.cs)
