@@ -189,13 +189,13 @@ The changes when editing projects are observed using [project observer](https://
 ### 2.5.4. Editor Interfaces
 
 To enable editor support in your application you have to implement the following interfaces.
-- [Editor Canvas Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IEditorCanvasPlatform.cs)
-- [Editor Layout Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IEditorLayoutPlatform.cs)
-- [Project Editor Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/IProjectEditorPlatform.cs)
+- [Editor Canvas Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Interfaces/IEditorCanvasPlatform.cs)
+- [Editor Layout Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Interfaces/IEditorLayoutPlatform.cs)
+- [Project Editor Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Interfaces/IProjectEditorPlatform.cs)
 
 ### 2.5.5. Scripting
 
-The editor supports C# scripting by using [Rolsyn C# scripting](https://github.com/dotnet/roslyn/wiki/Scripting-API-Samples). The script exposes the [Editor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ScriptBase.cs#L14) object property. The C# script samples are available [here](https://github.com/wieslawsoltes/Core2D/tree/master/scripts).
+The editor supports C# scripting by using [Rolsyn C# scripting](https://github.com/dotnet/roslyn/wiki/Scripting-API-Samples). The script exposes the [Editor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/EditorScript.cs#L14) object property. The C# script samples are available [here](https://github.com/wieslawsoltes/Core2D/tree/master/scripts).
 
 ### 2.5.6. Factories
 
@@ -209,18 +209,18 @@ The editor provides access to three default factories which also available from 
 The bounds and hit-testing support for editor. Used to calculate shape bounds and for shape hit testing.
 
 - [HitTest](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/HitTest.cs) - The hit-test manager.
-- [HitTestBase](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/HitTestBase.cs) - The hit-test base class.
-  - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestArc.cs)
-  - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestCubicBezier.cs)
-  - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestEllipse.cs)
-  - [Group](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestGroup.cs)
-  - [Image](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestImage.cs)
-  - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestLine.cs)
-  - [Path](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestPath.cs)
-  - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestPoint.cs)
-  - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestQuadraticBezier.cs)
-  - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestRectangle.cs)
-  - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/HitTestText.cs)
+- [Bounds](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/IBounds.cs) - The bounds base class.
+  - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsArc.cs)
+  - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsCubicBezier.cs)
+  - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsEllipse.cs)
+  - [Group](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsGroup.cs)
+  - [Image](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsImage.cs)
+  - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsLine.cs)
+  - [Path](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsPath.cs)
+  - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsPoint.cs)
+  - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsQuadraticBezier.cs)
+  - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsRectangle.cs)
+  - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsText.cs)
 
 ### 2.5.8. Designer
 
@@ -254,8 +254,8 @@ The recent files data model.
 
 The editor tools used to draw, select and edit shapes.
 
-- [Tool](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tool.cs)
-  - [Editor Tool Base](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/EditorToolBase.cs)
+- [Tool](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Interfaces/ITool.cs)
+  - [Editor Tool](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Interfaces/IEditorTool.cs)
     - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolArc.cs)
     - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolCubicBezier.cs)
     - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolEllipse.cs)
@@ -268,7 +268,7 @@ The editor tools used to draw, select and edit shapes.
     - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolRectangle.cs)
     - [Selection](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolSelection.cs)
     - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolText.cs)
-  - [Path Tool Base](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/PathToolBase.cs)
+  - [Path Tool](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Interfaces/IPathTool.cs)
     - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolArc.cs)
     - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolCubicBezier.cs)
     - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolLine.cs)
