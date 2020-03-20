@@ -8,7 +8,7 @@ git submodule update --init --recursive
 
 ### Build using IDE
 
-* [Visual Studio Community 2017](https://www.visualstudio.com/pl/vs/community/) for `Windows` builds.
+* [Visual Studio Community 2019](https://www.visualstudio.com/pl/vs/community/) for `Windows` builds.
 
 Open `Core2D.sln` in selected IDE and run `Build` command.
 
@@ -34,7 +34,7 @@ Open up a terminal prompt and execute the commands:
 
 Open up a command-line prompt and execute:
 ```
-cd src/Core2D.UI.Avalonia
+cd src/Core2D
 dotnet build
 ```
 
@@ -44,19 +44,19 @@ You can publish self-contained `Core2D` application and all of its dependencies 
 
 Open up a command-line prompt and execute:
 ```
-cd src/Core2D.UI.Avalonia
+cd src/Core2D
 dotnet publish -r win7-x64 -o win7-x64
 ```
 
 Open up a command-line prompt and execute:
 ```
-cd src/Core2D.UI.Avalonia
+cd src/Core2D
 dotnet publish -r win7-x86 -o win7-x86
 ```
 
 Open up a command-line prompt and execute:
 ```
-cd src/Core2D.UI.Avalonia
+cd src/Core2D
 dotnet publish -r ubuntu.14.04-x64 -o ubuntu.14.04-x64
 ```
 
