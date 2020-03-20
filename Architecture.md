@@ -12,9 +12,9 @@ The main `Core2D` logic is implemented in the following projects:
 
 ## 2.1. Base
 
-- [Observable Object](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Base/IObservableObject.cs)
+- [Observable Object](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Base/IObservableObject.cs)
 - [Default Observable Object](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/ViewModels/ObservableObject.cs) - The observable object base class.
-- [Copyable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Base/ICopyable.cs)
+- [Copyable](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Base/ICopyable.cs)
 
 ## 2.2. Model
 
@@ -80,9 +80,9 @@ The [Layer Container](https://github.com/wieslawsoltes/Core2D/blob/master/src/Co
 - [Shape Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Model/Interfaces/IShapeFactory.cs)
 - [Text Clipboard](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Model/Interfaces/ITextClipboard.cs)
 - [Text Field Reader](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Model/Interfaces/ITextFieldReader.cs)
-  - [TextFieldReader.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.TextFieldReader.CsvHelper) - The csv file reader.
+  - [TextFieldReader.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/TextFieldReader/CsvHelper) - The csv file reader.
 - [Text Field Writer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Model/Interfaces/ITextFieldWriter.cs)
-  - [TextFieldWriter.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.TextFieldWriter.CsvHelper) - The csv file writer.
+  - [TextFieldWriter.CsvHelper](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/TextFieldWriter/CsvHelper) - The csv file writer.
 - [Xaml Serializer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Model/Interfaces/IXamlSerializer.cs)
   - [Serializer.Xaml](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Serializer/Xaml) - The xaml serializer.
 
@@ -280,7 +280,7 @@ For each tool there is custom [selection](https://github.com/wieslawsoltes/Core2
 
 # 3. Dependencies
 
-The `Core2D` dependencies are composed using [IoC container](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ServiceProvider.Autofac) (e.g. [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/UI/Avalonia/Program.cs#L79-L85)). The editor and other parts of application use `IServiceProvider` interface to retrieve specific implementation during runtime. The dependencies are specified as `Autofac` modules.
+The `Core2D` dependencies are composed using [IoC container](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/ServiceProvider/Autofac) (e.g. [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/UI/Avalonia/Program.cs#L79-L85)). The editor and other parts of application use `IServiceProvider` interface to retrieve specific implementation during runtime. The dependencies are specified as `Autofac` modules.
 
 ## 3.1. Avalonia
 
