@@ -98,7 +98,6 @@ The [IShapeRenderer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Cor
   - [PdfSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Renderer/PdfSharp)
   - [SkiaSharp](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Renderer/SkiaSharp)
   - [WinForms](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Renderer/WinForms)
-  - [Wpf](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Renderer/Wpf)
 
 When rendering shapes can be presented differently depending on current context by using [IContainerPresenter](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Model/Renderer/IContainerPresenter.cs). There are few built-in presenters used by editor and exporters.
 
@@ -281,12 +280,8 @@ For each tool there is custom [selection](https://github.com/wieslawsoltes/Core2
 
 # 3. Dependencies
 
-The `Core2D` dependencies are composed using [IoC container](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ServiceProvider.Autofac) (e.g. [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Avalonia/Program.cs#L79-L85) and [WPF](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Wpf/App.xaml.cs#L28-L36)). The editor and other parts of application use `IServiceProvider` interface to retrieve specific implementation during runtime. The dependencies are specified as `Autofac` modules.
+The `Core2D` dependencies are composed using [IoC container](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.ServiceProvider.Autofac) (e.g. [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/9a27b31f8f280155108797624ca253e7e795cdf2/src/Core2D.UI.Avalonia/Program.cs#L79-L85)). The editor and other parts of application use `IServiceProvider` interface to retrieve specific implementation during runtime. The dependencies are specified as `Autofac` modules.
 
 ## 3.1. Avalonia
 
 * [Avalonia](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.UI.Avalonia/Modules)
-
-## 3.2. WPF
-
-* [WPF](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.UI.Wpf/Modules)
