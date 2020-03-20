@@ -6,5 +6,4 @@
   * [Architecture](https://github.com/wieslawsoltes/Core2D/wiki/Architecture)
   * [Build](https://github.com/wieslawsoltes/Core2D/wiki/Build)
   * [Publish](https://github.com/wieslawsoltes/Core2D/wiki/Publish)
-  * [Trimming](https://github.com/wieslawsoltes/Core2D/wiki/Trimming)
   * [CoreRT](https://github.com/wieslawsoltes/Core2D/wiki/CoreRT)
