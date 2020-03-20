@@ -4,7 +4,7 @@ The main `Core2D` logic is implemented in the following projects:
 
 1. [Base](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Model) - The common base classes.
 2. [Model](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Model) - The main object model.
-3. [Model Extensions](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Model.Extensions) - The main model extensions and helpers.
+3. [Model Extensions](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Model/Extensions) - The main model extensions and helpers.
 4. [ViewModels](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/ViewModels) - The default concrete view model.
 5. [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Editor) - The project editor.
 
