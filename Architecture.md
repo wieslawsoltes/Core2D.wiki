@@ -6,7 +6,7 @@ The main `Core2D` logic is implemented in the following projects:
 2. [Model](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Model) - The main object model.
 3. [Model Extensions](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Model.Extensions) - The main model extensions and helpers.
 4. [ViewModels](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/ViewModels) - The default concrete view model.
-5. [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) - The project editor.
+5. [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Editor) - The project editor.
 
 # 2. Implementation
 
@@ -172,112 +172,112 @@ The default concrete [view models](https://github.com/wieslawsoltes/Core2D/tree/
 
 ## 2.5. Editor
 
-The core part of `Core2D` editor is the [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor) project.
+The core part of `Core2D` editor is the [Editor](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Editor) project.
 
 ### 2.5.1. Project Editor
 
-The editing functionality is provided by [ProjectEditor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditor.cs) class, the input is handled in [ProjectEditorInputTarget](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectEditorInputTarget.cs) class and changes are tracked by [ProjectObserver](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectObserver.cs) class.
+The editing functionality is provided by [ProjectEditor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/ProjectEditor.cs) class, the input is handled in [ProjectEditorInputTarget](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/ProjectEditorInputTarget.cs) class and changes are tracked by [ProjectObserver](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/ProjectObserver.cs) class.
 
 ### 2.5.2. Project Extensions
 
-There are several [project extension methods](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectExtensions.cs) used by editor for common tasks.
+There are several [project extension methods](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/ProjectExtensions.cs) used by editor for common tasks.
 
 ### 2.5.3. Project Observer
 
-The changes when editing projects are observed using [project observer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/ProjectObserver.cs). depending on detected changes project observer can for example invalidate renderer caches or request canvas redraw operation.
+The changes when editing projects are observed using [project observer](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/ProjectObserver.cs). depending on detected changes project observer can for example invalidate renderer caches or request canvas redraw operation.
 
 ### 2.5.4. Editor Interfaces
 
 To enable editor support in your application you have to implement the following interfaces.
-- [Editor Canvas Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Interfaces/IEditorCanvasPlatform.cs)
-- [Editor Layout Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Interfaces/IEditorLayoutPlatform.cs)
-- [Project Editor Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Interfaces/IProjectEditorPlatform.cs)
+- [Editor Canvas Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Interfaces/IEditorCanvasPlatform.cs)
+- [Editor Layout Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Interfaces/IEditorLayoutPlatform.cs)
+- [Project Editor Platform](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Interfaces/IProjectEditorPlatform.cs)
 
 ### 2.5.5. Scripting
 
-The editor supports C# scripting by using [Rolsyn C# scripting](https://github.com/dotnet/roslyn/wiki/Scripting-API-Samples). The script exposes the [Editor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/EditorScript.cs#L14) object property. The C# script samples are available [here](https://github.com/wieslawsoltes/Core2D/tree/master/scripts).
+The editor supports C# scripting by using [Rolsyn C# scripting](https://github.com/dotnet/roslyn/wiki/Scripting-API-Samples). The script exposes the [Editor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/EditorScript.cs#L14) object property. The C# script samples are available [here](https://github.com/wieslawsoltes/Core2D/tree/master/scripts).
 
 ### 2.5.6. Factories
 
 The editor provides access to three default factories which also available from C# scripts (exposed via editor properties `Editor.Factory`, `Editor.ContainerFactory` and `Editor.ShapeFactory`).
 - [Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/ViewModels/Factory.cs)
-- [Container Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Factories/ContainerFactory.cs)
-- [Shape Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Factories/ShapeFactory.cs)
+- [Container Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Factories/ContainerFactory.cs)
+- [Shape Factory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Factories/ShapeFactory.cs)
 
 ### 2.5.7. Bounds
 
 The bounds and hit-testing support for editor. Used to calculate shape bounds and for shape hit testing.
 
-- [HitTest](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/HitTest.cs) - The hit-test manager.
-- [Bounds](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/IBounds.cs) - The bounds base class.
-  - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsArc.cs)
-  - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsCubicBezier.cs)
-  - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsEllipse.cs)
-  - [Group](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsGroup.cs)
-  - [Image](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsImage.cs)
-  - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsLine.cs)
-  - [Path](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsPath.cs)
-  - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsPoint.cs)
-  - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsQuadraticBezier.cs)
-  - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsRectangle.cs)
-  - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Bounds/Shapes/BoundsText.cs)
+- [HitTest](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Bounds/HitTest.cs) - The hit-test manager.
+- [Bounds](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Bounds/IBounds.cs) - The bounds base class.
+  - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Bounds/Shapes/BoundsArc.cs)
+  - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Bounds/Shapes/BoundsCubicBezier.cs)
+  - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Bounds/Shapes/BoundsEllipse.cs)
+  - [Group](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Bounds/Shapes/BoundsGroup.cs)
+  - [Image](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Bounds/Shapes/BoundsImage.cs)
+  - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Bounds/Shapes/BoundsLine.cs)
+  - [Path](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Bounds/Shapes/BoundsPath.cs)
+  - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Bounds/Shapes/BoundsPoint.cs)
+  - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Bounds/Shapes/BoundsQuadraticBezier.cs)
+  - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Bounds/Shapes/BoundsRectangle.cs)
+  - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Bounds/Shapes/BoundsText.cs)
 
 ### 2.5.8. Designer
 
 The design time `DataContext` support for `xaml` previevers.
 
-- [DesignerContext](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Designer/DesignerContext.cs)
+- [DesignerContext](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Designer/DesignerContext.cs)
 
 ### 2.5.9. History
 
 The  default project editor undo/redo history manager.
 
-- [StackHistory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/History/StackHistory.cs) - Undo/redo stack based action history.
+- [StackHistory](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/History/StackHistory.cs) - Undo/redo stack based action history.
 
 ### 2.5.10. Input
 
 The editor input system responsible for handling pointer and keyboard events.
 
-- [Input Source](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Input/IInputSource.cs)
-  - [Input Source](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Input/InputSource.cs)
-- [Input Target](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Input/IInputTarget.cs)
-- [Input Processor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Input/InputProcessor.cs)
+- [Input Source](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Input/IInputSource.cs)
+  - [Input Source](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Input/InputSource.cs)
+- [Input Target](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Input/IInputTarget.cs)
+- [Input Processor](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Input/InputProcessor.cs)
 
 ### 2.5.11. Recent
 
 The recent files data model.
 
-- [Recent File](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Recent/RecentFile.cs)
-- [Recents](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Recent/Recents.cs)
+- [Recent File](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Recent/RecentFile.cs)
+- [Recents](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Recent/Recents.cs)
 
 ### 2.5.12. Tools
 
 The editor tools used to draw, select and edit shapes.
 
-- [Tool](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Interfaces/ITool.cs)
-  - [Editor Tool](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Interfaces/IEditorTool.cs)
-    - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolArc.cs)
-    - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolCubicBezier.cs)
-    - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolEllipse.cs)
-    - [Image](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolImage.cs)
-    - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolLine.cs)
-    - [None](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolNone.cs)
-    - [Path](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolPath.cs)
-    - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolPoint.cs)
-    - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolQuadraticBezier.cs)
-    - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolRectangle.cs)
-    - [Selection](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolSelection.cs)
-    - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/ToolText.cs)
-  - [Path Tool](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Interfaces/IPathTool.cs)
-    - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolArc.cs)
-    - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolCubicBezier.cs)
-    - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolLine.cs)
-    - [Move](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolMove.cs)
-    - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D.Editor/Tools/Path/PathToolQuadraticBezier.cs)
+- [Tool](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Interfaces/ITool.cs)
+  - [Editor Tool](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Interfaces/IEditorTool.cs)
+    - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/ToolArc.cs)
+    - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/ToolCubicBezier.cs)
+    - [Ellipse](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/ToolEllipse.cs)
+    - [Image](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/ToolImage.cs)
+    - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/ToolLine.cs)
+    - [None](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/ToolNone.cs)
+    - [Path](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/ToolPath.cs)
+    - [Point](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/ToolPoint.cs)
+    - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/ToolQuadraticBezier.cs)
+    - [Rectangle](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/ToolRectangle.cs)
+    - [Selection](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/ToolSelection.cs)
+    - [Text](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/ToolText.cs)
+  - [Path Tool](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Interfaces/IPathTool.cs)
+    - [Arc](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/Path/PathToolArc.cs)
+    - [Cubic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/Path/PathToolCubicBezier.cs)
+    - [Line](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/Path/PathToolLine.cs)
+    - [Move](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/Path/PathToolMove.cs)
+    - [Quadratic Bezier](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/Editor/Tools/Path/PathToolQuadraticBezier.cs)
 
-The tool settings are available separately for each [tool](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor/Tools/Settings) and [path tool](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor/Tools/Path/Settings).
+The tool settings are available separately for each [tool](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Editor/Tools/Settings) and [path tool](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Editor/Tools/Path/Settings).
 
-For each tool there is custom [selection](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D.Editor/Tools/Selection) implementation.
+For each tool there is custom [selection](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Editor/Tools/Selection) implementation.
 
 # 3. Dependencies
 
