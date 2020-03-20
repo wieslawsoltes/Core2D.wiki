@@ -161,7 +161,7 @@ The style is used by `Renderer` to draw shapes and text. Each shape can have its
 
 ## 2.3. Model Extensions
 
-The [model extensions](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Model.Extensions) object model extensions methods and helper classes.
+The [model extensions](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/Model/Extensions) object model extensions methods and helper classes.
 
 ## 2.4. ViewModels
 
