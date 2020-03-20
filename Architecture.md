@@ -280,7 +280,7 @@ For each tool there is custom [selection](https://github.com/wieslawsoltes/Core2
 
 # 3. Dependencies
 
-The `Core2D` dependencies are composed using [IoC container](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/ServiceProvider/Autofac) (e.g. [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/UI/Avalonia/Program.cs#L79-L85)). The editor and other parts of application use `IServiceProvider` interface to retrieve specific implementation during runtime. The dependencies are specified as `Autofac` modules.
+The `Core2D` dependencies are composed using [IoC container](https://github.com/wieslawsoltes/Core2D/tree/master/src/Core2D/ServiceProvider/Autofac) (e.g. [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/master/src/Core2D/UI/Avalonia/App.xaml.cs)). The editor and other parts of application use `IServiceProvider` interface to retrieve specific implementation during runtime. The dependencies are specified as `Autofac` modules.
 
 ## 3.1. Avalonia
 
