@@ -1,1 +1,1 @@
-The C# script exposes global state using [EditorScript](https://wieslawsoltes.github.io/Core2D/api/Core2D.Editor.EditorScript.html) class. The main property is [Editor](https://wieslawsoltes.github.io/Core2D/api/Core2D.Editor.IProjectEditor.html) that encapsulates project editor functionality.
+The C# script exposes global state using [IProjectEditor](https://wieslawsoltes.github.io/Core2D/api/Core2D.Editor.IProjectEditor.html) object.
