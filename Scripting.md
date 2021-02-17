@@ -1,1 +1,0 @@
-The C# script exposes global state using [IProjectEditor](https://wieslawsoltes.github.io/Core2D/api/Core2D.Editor.IProjectEditor.html) object.
