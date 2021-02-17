@@ -3,7 +3,6 @@
 First, clone the repository or download the latest zip.
 ```
 git clone https://github.com/wieslawsoltes/Core2D.git
-git submodule update --init --recursive
 ```
 
 ### Build using .NET Core
