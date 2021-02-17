@@ -1,1 +1,1 @@
-Core2D is licensed under the [MIT license](https://github.com/wieslawsoltes/Core2D/blob/master/LICENSE.TXT).
+Core2D is licensed under the [AGPL-3.0 License](https://github.com/wieslawsoltes/Core2D/blob/master/LICENSE.TXT).
